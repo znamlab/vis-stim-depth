@@ -49,6 +49,12 @@ Mouse-following overhead camera (mouse stays centered, spheres stream past):
 node render.mjs --depths 40,80 --duration 8 --fps 30 --speed 15 --overhead-tracking mouse --fade-in 0.12 --mp4 --out output/movie_follow
 ```
 
+Orbiting overhead camera sweep (smoothly changes elevation and azimuth during the movie):
+
+```bash
+node render.mjs --duration 8 --fps 30 --speed 15 --overhead-elevation-start 35 --overhead-elevation-end 85 --overhead-azimuth-start 30 --overhead-azimuth-end 90 --mp4 --no-keep-frames --out output/movie_orbit
+```
+
 ## Key parameters
 
 | Flag / JSON key | Default | Description |
@@ -71,5 +77,6 @@ node render.mjs --depths 40,80 --duration 8 --fps 30 --speed 15 --overhead-track
 | `--overhead-tracking` | `mouse` | `world` (fixed corridor) or `mouse` (follow mouse) |
 | `--overhead-projection` | `perspective` | `perspective` or `orthographic` |
 | `--overhead-distance`, `--overhead-elevation`, `--overhead-azimuth` | `340`, `45`, `55` | Overhead camera pose |
+| `--overhead-elevation-start`/`-end`, `--overhead-azimuth-start`/`-end`, `--camera-easing` | `—`, `smooth` | Sweep overhead camera angles across frames (`smooth` cosine or `linear`) |
 | `--mouse-scale`, `--no-mouse` | `7.0` | Stylized 3D mouse size / visibility in overhead view |
 | `--config <file.json>` | — | Load full parameter JSON (e.g. copied from the UI) |

@@ -383,6 +383,20 @@
             <input id="cfg-exportShowPos" type="checkbox" />
             <label for="cfg-exportShowPos">Show z label</label>
           </div>
+          <div class="control-row" style="grid-template-columns: auto 1fr; justify-content: start; gap: 8px;">
+            <input id="cfg-exportAnimateCam" type="checkbox" />
+            <label for="cfg-exportAnimateCam">Animate overhead camera</label>
+          </div>
+          <div id="export-cam-fields" style="display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+            <div class="control-row" style="margin-bottom: 0;">
+              <label for="cfg-exportElevEnd">Elev end (°)</label>
+              <input id="cfg-exportElevEnd" type="number" min="15" max="89" step="1" value="85" />
+            </div>
+            <div class="control-row" style="margin-bottom: 0;">
+              <label for="cfg-exportAzimEnd">Azim end (°)</label>
+              <input id="cfg-exportAzimEnd" type="number" min="-180" max="180" step="1" value="90" />
+            </div>
+          </div>
           <div class="btn-row" style="margin-bottom: 0;">
             <button class="primary" id="btn-save-mp4">Save MP4</button>
             <button class="primary" id="btn-save-gif">Save GIF</button>
@@ -969,11 +983,20 @@
           });
         }
 
+        const animateCamEl = document.getElementById("cfg-exportAnimateCam");
+        const camFieldsEl = document.getElementById("export-cam-fields");
+        animateCamEl.addEventListener("change", () => {
+          camFieldsEl.style.display = animateCamEl.checked ? "grid" : "none";
+        });
+
         async function exportMovie(format) {
           const duration = Math.min(60, Math.max(0.5, Number(document.getElementById("cfg-exportDuration").value) || 8));
           const fps = Math.min(60, Math.max(5, Math.round(Number(document.getElementById("cfg-exportFps").value) || 30)));
           const startZero = document.getElementById("cfg-exportStartZero").checked;
           const showPos = document.getElementById("cfg-exportShowPos").checked;
+          const animateCam = animateCamEl.checked;
+          const elevEnd = Math.min(89, Math.max(15, Number(document.getElementById("cfg-exportElevEnd").value) || 85));
+          const azimEnd = Math.min(180, Math.max(-180, Number(document.getElementById("cfg-exportAzimEnd").value) || 90));
           const nFrames = Math.max(2, Math.round(duration * fps));
 
           if (playing) {
@@ -986,6 +1009,8 @@
           gifBtn.disabled = true;
           cancelExportBtn.style.display = "";
           const origMousePos = state.mousePos;
+          const origElev = state.overheadElevationDeg;
+          const origAzim = state.overheadAzimuthDeg;
           const z0 = startZero ? 0 : origMousePos;
           let jobId = null;
 
@@ -1010,6 +1035,14 @@
               }
               state.mousePos = z0 + state.speed * (i / fps);
               mousePosEl.value = String(state.mousePos);
+              if (animateCam) {
+                const t = nFrames <= 1 ? 0 : i / (nFrames - 1);
+                const u = 0.5 - 0.5 * Math.cos(Math.PI * t);
+                state.overheadElevationDeg = origElev + (elevEnd - origElev) * u;
+                state.overheadAzimuthDeg = origAzim + (azimEnd - origAzim) * u;
+                document.getElementById("cfg-overheadElevationDeg").value = String(state.overheadElevationDeg);
+                document.getElementById("cfg-overheadAzimuthDeg").value = String(state.overheadAzimuthDeg);
+              }
               const comp = renderGridCompositeCanvas({ showPos });
               const pngBlob = await canvasToPngBlob(comp);
               const frameRes = await fetch(
@@ -1050,7 +1083,11 @@
             exportStatusEl.textContent = `Export failed: ${err.message || err}`;
           } finally {
             state.mousePos = origMousePos;
+            state.overheadElevationDeg = origElev;
+            state.overheadAzimuthDeg = origAzim;
             mousePosEl.value = String(origMousePos);
+            document.getElementById("cfg-overheadElevationDeg").value = String(origElev);
+            document.getElementById("cfg-overheadAzimuthDeg").value = String(origAzim);
             redraw();
             mp4Btn.disabled = false;
             gifBtn.disabled = false;

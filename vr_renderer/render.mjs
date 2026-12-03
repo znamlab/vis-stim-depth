@@ -82,7 +82,12 @@ function parseCli() {
       "overhead-projection": { type: "string" },
       "overhead-distance": { type: "string" },
       "overhead-elevation": { type: "string" },
+      "overhead-elevation-start": { type: "string" },
+      "overhead-elevation-end": { type: "string" },
       "overhead-azimuth": { type: "string" },
+      "overhead-azimuth-start": { type: "string" },
+      "overhead-azimuth-end": { type: "string" },
+      "camera-easing": { type: "string", default: "smooth" },
       seed: { type: "string" },
       fov: { type: "string" },
       "sphere-angle": { type: "string" },
@@ -196,15 +201,52 @@ async function main() {
     ? [{ label: "Mixed", depths: depthValues }]
     : depthValues.map((d) => ({ label: `${d} cm`, depths: [d] }));
 
+  const hasElevSweep =
+    args["overhead-elevation-start"] !== undefined ||
+    args["overhead-elevation-end"] !== undefined;
+  const elevStart =
+    args["overhead-elevation-start"] !== undefined
+      ? Number(args["overhead-elevation-start"])
+      : baseCfg.overheadElevationDeg;
+  const elevEnd =
+    args["overhead-elevation-end"] !== undefined
+      ? Number(args["overhead-elevation-end"])
+      : baseCfg.overheadElevationDeg;
+
+  const hasAzSweep =
+    args["overhead-azimuth-start"] !== undefined ||
+    args["overhead-azimuth-end"] !== undefined;
+  const azStart =
+    args["overhead-azimuth-start"] !== undefined
+      ? Number(args["overhead-azimuth-start"])
+      : baseCfg.overheadAzimuthDeg;
+  const azEnd =
+    args["overhead-azimuth-end"] !== undefined
+      ? Number(args["overhead-azimuth-end"])
+      : baseCfg.overheadAzimuthDeg;
+
+  const linearEasing = args["camera-easing"] === "linear";
+
   try {
     for (let i = 0; i < zList.length; i++) {
       const z = zList[i];
       const idxStr = String(i).padStart(3, "0");
+      const t = zList.length <= 1 ? 0 : i / (zList.length - 1);
+      const u = linearEasing ? t : 0.5 - 0.5 * Math.cos(Math.PI * t);
+      const frameBaseCfg = {
+        ...baseCfg,
+        overheadElevationDeg: hasElevSweep
+          ? elevStart + (elevEnd - elevStart) * u
+          : baseCfg.overheadElevationDeg,
+        overheadAzimuthDeg: hasAzSweep
+          ? azStart + (azEnd - azStart) * u
+          : baseCfg.overheadAzimuthDeg,
+      };
 
       if (wantGrid) {
         const rows = rowsSpec.map((r) => ({
           label: r.label,
-          config: { ...baseCfg, depths: r.depths, mousePos: z },
+          config: { ...frameBaseCfg, depths: r.depths, mousePos: z },
         }));
         const gridOpts = {
           width,
@@ -252,7 +294,7 @@ async function main() {
           const depthTag = r.depths.join("-");
           const res = await page.evaluate(
             ({ cfg, w, h }) => window.vrApp.renderFrame(cfg, w, h),
-            { cfg: { ...baseCfg, depths: r.depths, mousePos: z }, w: width, h: height }
+            { cfg: { ...frameBaseCfg, depths: r.depths, mousePos: z }, w: width, h: height }
           );
           if (wantAnimal) {
             await fs.writeFile(
