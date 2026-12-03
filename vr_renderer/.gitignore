@@ -1,0 +1,6 @@
+node_modules/
+output/
+*.png
+*.mp4
+*.gif
+.DS_Store

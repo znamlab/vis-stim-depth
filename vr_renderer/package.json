@@ -1,0 +1,15 @@
+{
+  "name": "v1-depth-map-vr-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Parameterized 3D Three.js VR corridor renderer for Fig 1E stills, slide series, and animations",
+  "scripts": {
+    "serve": "node server.mjs",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.50.0",
+    "three": "^0.173.0"
+  }
+}

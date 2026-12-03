@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VR Corridor 3D Renderer — vis-stim-depth</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #15171c;
+        --panel: #1f232b;
+        --border: #2f3542;
+        --text: #e8ecf3;
+        --muted: #9aa3b2;
+        --accent: #f3a833;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 13px;
+      }
+      body.headless {
+        background: #ffffff;
+        overflow: hidden;
+      }
+      body.headless .app-shell {
+        display: none;
+      }
+      .app-shell {
+        display: grid;
+        grid-template-columns: 330px 1fr;
+        min-height: 100vh;
+      }
+      .sidebar {
+        background: var(--panel);
+        border-right: 1px solid var(--border);
+        padding: 14px 16px;
+        overflow-y: auto;
+        max-height: 100vh;
+      }
+      .sidebar h1 {
+        font-size: 15px;
+        margin: 0 0 4px;
+      }
+      .sidebar .subtitle {
+        color: var(--muted);
+        font-size: 11px;
+        margin-bottom: 12px;
+      }
+      .section {
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+        margin-top: 10px;
+      }
+      .section-title {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .control-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 7px;
+      }
+      .control-row label {
+        color: var(--text);
+        font-size: 12px;
+      }
+      .control-row .val {
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .control-row input[type="range"] {
+        grid-column: 1 / -1;
+        width: 100%;
+        accent-color: var(--accent);
+      }
+      .control-row input[type="text"],
+      .control-row input[type="number"],
+      .control-row select {
+        width: 100%;
+        grid-column: 1 / -1;
+        background: #12141a;
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 5px;
+        padding: 5px 8px;
+        font-size: 12px;
+      }
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      button {
+        background: #2b313d;
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        padding: 5px 9px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #384050;
+      }
+      button.primary {
+        background: var(--accent);
+        color: #15171c;
+        border-color: var(--accent);
+        font-weight: 600;
+      }
+      .stage {
+        padding: 16px 20px 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 14px;
+        overflow-y: auto;
+        max-height: 100vh;
+      }
+      .views-grid {
+        display: grid;
+        grid-template-columns: 72px repeat(2, minmax(220px, 460px));
+        gap: 12px 16px;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+      }
+      .views-grid.compact {
+        grid-template-columns: 68px repeat(2, minmax(200px, 380px));
+        gap: 10px 14px;
+      }
+      .col-header {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 500;
+        text-align: center;
+      }
+      .row-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+        text-align: right;
+        padding-right: 4px;
+        white-space: nowrap;
+      }
+      .views-grid canvas {
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        background: #8a8a8a;
+        display: block;
+      }
+      .playback-bar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 14px;
+        width: 100%;
+        max-width: 1024px;
+      }
+      .playback-bar input[type="range"] {
+        flex: 1;
+        accent-color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h1>VR Corridor Studio</h1>
+        <div class="subtitle">Fig 1E parametric 3D generator</div>
+
+        <div class="section">
+          <div class="section-title">Virtual Depth & Motion</div>
+          <div class="btn-row">
+            <button data-depth="40,80" data-mode="stacked">40, 80 (Fig 1E)</button>
+            <button data-depth="20,40,80" data-mode="stacked">20, 40, 80</button>
+            <button data-depth="10,40,160" data-mode="stacked">10, 40, 160</button>
+            <button data-depth="40" data-mode="stacked">40 cm</button>
+            <button data-depth="10,20,40,80,160" data-mode="mixed">Mixed</button>
+          </div>
+          <div class="control-row">
+            <label for="cfg-depths">Depths (cm, comma-separated)</label>
+            <input id="cfg-depths" type="text" value="20, 40, 80" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-depthMode">Depth Layout</label>
+            <select id="cfg-depthMode">
+              <option value="stacked" selected>Stacked grid (one row per depth)</option>
+              <option value="mixed">Combined (all depths in one scene)</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label for="cfg-seed">Random Seed</label>
+            <span class="val" id="val-seed">42</span>
+            <input id="cfg-seed" type="range" min="1" max="1000" step="1" value="42" />
+          </div>
+          <div class="btn-row">
+            <button id="btn-resample">Resample Spheres</button>
+          </div>
+          <div class="control-row">
+            <label for="cfg-speed">Playback Speed (cm/s)</label>
+            <span class="val" id="val-speed">15</span>
+            <input id="cfg-speed" type="range" min="1" max="120" step="1" value="15" />
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Spheres</div>
+          <div class="control-row">
+            <label for="cfg-sphereAngleDeg">Visual Angle (deg)</label>
+            <span class="val" id="val-sphereAngleDeg">10</span>
+            <input id="cfg-sphereAngleDeg" type="range" min="2" max="25" step="0.5" value="10" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-spacingFactor">Spacing Factor (× depth)</label>
+            <span class="val" id="val-spacingFactor">0.15</span>
+            <input id="cfg-spacingFactor" type="range" min="0.05" max="1.0" step="0.01" value="0.15" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-nAhead">Spheres Ahead</label>
+            <span class="val" id="val-nAhead">65</span>
+            <input id="cfg-nAhead" type="range" min="1" max="120" step="1" value="65" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-nBehind">Spheres Behind</label>
+            <span class="val" id="val-nBehind">45</span>
+            <input id="cfg-nBehind" type="range" min="0" max="80" step="1" value="45" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-azimuthRangeDeg">Horizon Azimuth (±deg)</label>
+            <span class="val" id="val-azimuthRangeDeg">40</span>
+            <input id="cfg-azimuthRangeDeg" type="range" min="5" max="85" step="1" value="40" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-fadeInFraction">Fade-in Fraction</label>
+            <span class="val" id="val-fadeInFraction">0.00</span>
+            <input id="cfg-fadeInFraction" type="range" min="0" max="0.5" step="0.02" value="0" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-binocularLimitDeg">Binocular Cutoff (±deg)</label>
+            <span class="val" id="val-binocularLimitDeg">20</span>
+            <input id="cfg-binocularLimitDeg" type="range" min="0" max="75" step="1" value="20" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-binocularFadeDeg">Nasal Fade Width (deg)</label>
+            <span class="val" id="val-binocularFadeDeg">8</span>
+            <input id="cfg-binocularFadeDeg" type="range" min="0" max="30" step="1" value="8" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-whiteSphereFraction">White Sphere Fraction</label>
+            <span class="val" id="val-whiteSphereFraction">0%</span>
+            <input id="cfg-whiteSphereFraction" type="range" min="0" max="1" step="0.05" value="0" />
+          </div>
+          <div class="control-row" style="grid-template-columns: auto 1fr; justify-content: start; gap: 8px;">
+            <input id="cfg-binocularInOverhead" type="checkbox" />
+            <label for="cfg-binocularInOverhead">Apply Binocular Fade to Overhead</label>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Floor & Background</div>
+          <div class="control-row">
+            <label for="cfg-floorPattern">Floor Pattern</label>
+            <select id="cfg-floorPattern">
+              <option value="sinusoidal" selected>Sinusoidal</option>
+              <option value="checkerboard">Checkerboard</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label for="cfg-floorPeriod">Floor Period (cm)</label>
+            <span class="val" id="val-floorPeriod">2.25</span>
+            <input id="cfg-floorPeriod" type="range" min="0.5" max="10" step="0.25" value="2.25" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-floorWidth">Floor Width (cm)</label>
+            <span class="val" id="val-floorWidth">5.0</span>
+            <input id="cfg-floorWidth" type="range" min="1" max="20" step="0.5" value="5.0" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-bgGray">Background Gray</label>
+            <span class="val" id="val-bgGray">0.56</span>
+            <input id="cfg-bgGray" type="range" min="0.1" max="0.9" step="0.01" value="0.56" />
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Cameras & Mouse</div>
+          <div class="control-row">
+            <label for="cfg-animalHorizFov">Animal Horiz. FOV</label>
+            <span class="val" id="val-animalHorizFov">120° (±60°)</span>
+            <input id="cfg-animalHorizFov" type="range" min="40" max="150" step="2" value="120" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-overheadProjection">Overhead Projection</label>
+            <select id="cfg-overheadProjection">
+              <option value="perspective" selected>Perspective</option>
+              <option value="orthographic">Orthographic</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label for="cfg-overheadTracking">Overhead Tracking</label>
+            <select id="cfg-overheadTracking">
+              <option value="world">World-fixed</option>
+              <option value="mouse" selected>Follow Mouse</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label for="cfg-overheadDistance">Overhead Distance (cm)</label>
+            <span class="val" id="val-overheadDistance">340</span>
+            <input id="cfg-overheadDistance" type="range" min="60" max="800" step="5" value="340" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-overheadElevationDeg">Overhead Elevation (deg)</label>
+            <span class="val" id="val-overheadElevationDeg">45</span>
+            <input id="cfg-overheadElevationDeg" type="range" min="15" max="89" step="1" value="45" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-overheadAzimuthDeg">Overhead Azimuth (deg)</label>
+            <span class="val" id="val-overheadAzimuthDeg">55</span>
+            <input id="cfg-overheadAzimuthDeg" type="range" min="-180" max="180" step="1" value="55" />
+          </div>
+          <div class="control-row">
+            <label for="cfg-mouseScale">Mouse Scale</label>
+            <span class="val" id="val-mouseScale">7.00</span>
+            <input id="cfg-mouseScale" type="range" min="0" max="15" step="0.25" value="7" />
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Export</div>
+          <div class="btn-row">
+            <button class="primary" id="btn-save-pair">Save Grid PNG</button>
+            <button class="primary" id="btn-save-svg">Save SVG</button>
+            <button class="primary" id="btn-save-pdf">Save PDF</button>
+            <button id="btn-save-animal">Animal PNG</button>
+            <button id="btn-save-overhead">Overhead PNG</button>
+            <button id="btn-copy-json">Copy JSON</button>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+            <div class="control-row" style="margin-bottom: 0;">
+              <label for="cfg-exportDuration">Duration (s)</label>
+              <input id="cfg-exportDuration" type="number" min="0.5" max="60" step="0.5" value="8" />
+            </div>
+            <div class="control-row" style="margin-bottom: 0;">
+              <label for="cfg-exportFps">FPS</label>
+              <input id="cfg-exportFps" type="number" min="5" max="60" step="1" value="30" />
+            </div>
+          </div>
+          <div class="control-row" style="grid-template-columns: auto 1fr; justify-content: start; gap: 8px;">
+            <input id="cfg-exportStartZero" type="checkbox" checked />
+            <label for="cfg-exportStartZero">Start at z = 0</label>
+          </div>
+          <div class="control-row" style="grid-template-columns: auto 1fr; justify-content: start; gap: 8px;">
+            <input id="cfg-exportShowPos" type="checkbox" />
+            <label for="cfg-exportShowPos">Show z label</label>
+          </div>
+          <div class="btn-row" style="margin-bottom: 0;">
+            <button class="primary" id="btn-save-mp4">Save MP4</button>
+            <button class="primary" id="btn-save-gif">Save GIF</button>
+            <button id="btn-cancel-export" style="display: none;">Cancel</button>
+          </div>
+          <div id="export-status" class="subtitle" style="margin-top: 6px; margin-bottom: 0;"></div>
+        </div>
+      </aside>
+
+      <main class="stage">
+        <div class="playback-bar">
+          <button class="primary" id="btn-play">Play</button>
+          <button id="btn-reset">z = 0</button>
+          <label for="cfg-mousePos">Position z (cm):</label>
+          <input id="cfg-mousePos" type="range" min="0" max="300" step="0.5" value="0" />
+          <span class="val" id="val-mousePos" style="min-width: 58px; text-align: right;">0.0 cm</span>
+        </div>
+
+        <div class="views-grid" id="views-grid"></div>
+      </main>
+    </div>
+
+    <div id="headless-stage" style="display: none;">
+      <canvas id="headless-animal" width="800" height="640"></canvas>
+      <canvas id="headless-overhead" width="800" height="640"></canvas>
+    </div>
+
+    <script type="module">
+      import { DEFAULT_CONFIG, createVRRenderer } from "./vr_scene.js";
+      import { renderGridSVG } from "./vr_svg.js";
+
+      const params = new URLSearchParams(window.location.search);
+      const isHeadless = params.get("headless") === "1";
+
+      if (isHeadless) {
+        document.body.classList.add("headless");
+        const animalCanvas = document.getElementById("headless-animal");
+        const overheadCanvas = document.getElementById("headless-overhead");
+        let vr = createVRRenderer({
+          animalCanvas,
+          overheadCanvas,
+          width: 800,
+          height: 640,
+          pixelRatio: 1,
+        });
+
+        function ensureSize(w, h) {
+          if (animalCanvas.width !== w || animalCanvas.height !== h) {
+            vr.resize(w, h, 1);
+          }
+        }
+
+        function loadImage(dataUrl) {
+          return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = dataUrl;
+          });
+        }
+
+        window.vrApp = {
+          checkWebGL() {
+            const glA = animalCanvas.getContext("webgl2") || animalCanvas.getContext("webgl");
+            const glO = overheadCanvas.getContext("webgl2") || overheadCanvas.getContext("webgl");
+            return Boolean(glA && glO);
+          },
+          renderFrame(cfg, width = 800, height = 640) {
+            const w = Math.floor(width / 2) * 2;
+            const h = Math.floor(height / 2) * 2;
+            ensureSize(w, h);
+            vr.render(cfg);
+            return {
+              animalDataUrl: vr.getDataURL("animal"),
+              overheadDataUrl: vr.getDataURL("overhead"),
+            };
+          },
+          async renderGrid(rows, opts = {}) {
+            const panelW = Math.floor((opts.width || 800) / 2) * 2;
+            const panelH = Math.floor((opts.height || 640) / 2) * 2;
+            const showLabels = opts.labels !== false;
+            const pad = showLabels ? Math.round(panelW * 0.04) : Math.round(panelW * 0.02);
+            const colGap = Math.round(panelW * 0.045);
+            const rowGap = Math.round(panelW * 0.045);
+            const leftColW = showLabels ? Math.round(panelW * 0.17) : 0;
+            const headerH = showLabels ? Math.round(panelW * 0.09) : 0;
+            const footerH = opts.footerText ? Math.round(panelW * 0.06) : 0;
+
+            let totalW = pad * 2 + leftColW + panelW * 2 + colGap;
+            let totalH = pad * 2 + headerH + rows.length * panelH + Math.max(0, rows.length - 1) * rowGap + footerH;
+            // Ensure even dimensions for H.264 yuv420p
+            totalW += totalW % 2;
+            totalH += totalH % 2;
+
+            const comp = document.createElement("canvas");
+            comp.width = totalW;
+            comp.height = totalH;
+            const ctx = comp.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, totalW, totalH);
+
+            if (showLabels) {
+              const titlePx = Math.max(16, Math.round(panelW * 0.045));
+              ctx.fillStyle = "#111111";
+              ctx.font = `500 ${titlePx}px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif`;
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              const xLeft = pad + leftColW + panelW / 2;
+              const xRight = pad + leftColW + panelW + colGap + panelW / 2;
+              const yHead = pad + headerH * 0.45;
+              ctx.fillText("Animal's perspective", xLeft, yHead);
+              ctx.fillText("Viewed from above", xRight, yHead);
+            }
+
+            ensureSize(panelW, panelH);
+            for (let r = 0; r < rows.length; r++) {
+              const row = rows[r];
+              vr.render(row.config);
+              const [imgA, imgO] = await Promise.all([
+                loadImage(vr.getDataURL("animal")),
+                loadImage(vr.getDataURL("overhead")),
+              ]);
+              const y = pad + headerH + r * (panelH + rowGap);
+              const xA = pad + leftColW;
+              const xO = xA + panelW + colGap;
+
+              if (showLabels && row.label) {
+                const labelPx = Math.max(15, Math.round(panelW * 0.042));
+                ctx.fillStyle = "#111111";
+                ctx.font = `500 ${labelPx}px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif`;
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+                ctx.fillText(row.label, xA - Math.round(panelW * 0.03), y + panelH / 2);
+              }
+              ctx.drawImage(imgA, xA, y, panelW, panelH);
+              ctx.drawImage(imgO, xO, y, panelW, panelH);
+            }
+
+            if (opts.footerText) {
+              const footPx = Math.max(13, Math.round(panelW * 0.032));
+              ctx.fillStyle = "#555555";
+              ctx.font = `400 ${footPx}px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif`;
+              ctx.textAlign = "right";
+              ctx.textBaseline = "bottom";
+              ctx.fillText(opts.footerText, totalW - pad, totalH - Math.round(pad * 0.45));
+            }
+
+            return comp.toDataURL("image/png");
+          },
+          renderGridSVG(rows, opts = {}) {
+            const panelW = Math.floor((opts.width || 800) / 2) * 2;
+            const panelH = Math.floor((opts.height || 640) / 2) * 2;
+            ensureSize(panelW, panelH);
+            const floorImages = rows.map((row) => {
+              if (row.config && row.config.floorPattern === "checkerboard") return {};
+              return {
+                animal: vr.renderFloorOnlyDataURL(row.config, "animal"),
+                overhead: vr.renderFloorOnlyDataURL(row.config, "overhead"),
+              };
+            });
+            return renderGridSVG(rows, { ...opts, width: panelW, height: panelH, floorImages });
+          },
+        };
+      } else {
+        // Interactive Studio mode: single shared WebGL renderer blitted to a stacked depth grid
+        const PANEL_W = 800;
+        const PANEL_H = 640;
+        const offAnimal = document.createElement("canvas");
+        offAnimal.width = PANEL_W;
+        offAnimal.height = PANEL_H;
+        const offOverhead = document.createElement("canvas");
+        offOverhead.width = PANEL_W;
+        offOverhead.height = PANEL_H;
+
+        const vr = createVRRenderer({
+          animalCanvas: offAnimal,
+          overheadCanvas: offOverhead,
+          width: PANEL_W,
+          height: PANEL_H,
+          pixelRatio: 1,
+        });
+
+        const state = {
+          ...DEFAULT_CONFIG,
+          depths: [20, 40, 80],
+          depthMode: "stacked",
+          speed: 15,
+        };
+        let playing = false;
+        let lastT = null;
+
+        const gridEl = document.getElementById("views-grid");
+        let cachedRowKey = "";
+        let rowCanvases = []; // [{ label, depths, ctxA, ctxO, canvasA, canvasO }]
+
+        const rangeIds = [
+          "seed",
+          "speed",
+          "sphereAngleDeg",
+          "spacingFactor",
+          "nAhead",
+          "nBehind",
+          "azimuthRangeDeg",
+          "fadeInFraction",
+          "binocularLimitDeg",
+          "binocularFadeDeg",
+          "whiteSphereFraction",
+          "floorWidth",
+          "bgGray",
+          "animalHorizFov",
+          "overheadDistance",
+          "overheadElevationDeg",
+          "overheadAzimuthDeg",
+          "mouseScale",
+          "mousePos",
+        ];
+
+        function parseDepths(str) {
+          const vals = str
+            .split(",")
+            .map((s) => Number(s.trim()))
+            .filter((v) => Number.isFinite(v) && v > 0);
+          return vals.length > 0 ? vals : [40];
+        }
+
+        function getRows() {
+          if (state.depthMode === "mixed" && state.depths.length > 1) {
+            return [{ label: "Mixed", depths: state.depths }];
+          }
+          return state.depths.map((d) => ({ label: `${d} cm`, depths: [d] }));
+        }
+
+        function rebuildGridIfNeeded(rows) {
+          const key = rows.map((r) => `${r.label}:${r.depths.join(",")}`).join("|");
+          if (key === cachedRowKey) return;
+          cachedRowKey = key;
+
+          gridEl.classList.toggle("compact", rows.length >= 3);
+          gridEl.replaceChildren();
+          rowCanvases = [];
+
+          const spacer = document.createElement("div");
+          const hLeft = document.createElement("h2");
+          hLeft.className = "col-header";
+          hLeft.textContent = "Animal's perspective";
+          const hRight = document.createElement("h2");
+          hRight.className = "col-header";
+          hRight.textContent = "Viewed from above";
+          gridEl.append(spacer, hLeft, hRight);
+
+          for (const row of rows) {
+            const lbl = document.createElement("div");
+            lbl.className = "row-label";
+            lbl.textContent = row.label;
+
+            const cA = document.createElement("canvas");
+            cA.width = PANEL_W;
+            cA.height = PANEL_H;
+            const cO = document.createElement("canvas");
+            cO.width = PANEL_W;
+            cO.height = PANEL_H;
+
+            gridEl.append(lbl, cA, cO);
+            rowCanvases.push({
+              label: row.label,
+              depths: row.depths,
+              canvasA: cA,
+              canvasO: cO,
+              ctxA: cA.getContext("2d"),
+              ctxO: cO.getContext("2d"),
+            });
+          }
+        }
+
+        function syncLabels() {
+          for (const id of rangeIds) {
+            const valEl = document.getElementById(`val-${id}`);
+            if (!valEl) continue;
+            const v = id === "speed" ? state.speed : state[id];
+            if (id === "mousePos") valEl.textContent = `${Number(v).toFixed(1)} cm`;
+            else if (id === "whiteSphereFraction")
+              valEl.textContent = `${Math.round(Number(v) * 100)}%`;
+            else if (id === "animalHorizFov")
+              valEl.textContent = `${Number(v).toFixed(0)}° (±${(Number(v) / 2).toFixed(0)}°)`;
+            else if (Number.isInteger(Number(v)) && !["spacingFactor", "fadeInFraction", "bgGray", "mouseScale", "floorWidth"].includes(id))
+              valEl.textContent = String(v);
+            else valEl.textContent = Number(v).toFixed(2);
+          }
+          document.getElementById("val-floorPeriod").textContent = Number(state.floorPeriodX).toFixed(2);
+        }
+
+        function redraw() {
+          state.showMouse = state.mouseScale > 0;
+          syncLabels();
+          const rows = getRows();
+          rebuildGridIfNeeded(rows);
+          for (const row of rowCanvases) {
+            vr.render({ ...state, depths: row.depths });
+            row.ctxA.drawImage(offAnimal, 0, 0, PANEL_W, PANEL_H);
+            row.ctxO.drawImage(offOverhead, 0, 0, PANEL_W, PANEL_H);
+          }
+        }
+
+        for (const id of rangeIds) {
+          const el = document.getElementById(`cfg-${id}`);
+          el.addEventListener("input", () => {
+            const num = Number(el.value);
+            if (id === "speed") state.speed = num;
+            else state[id] = num;
+            redraw();
+          });
+        }
+
+        const depthsInput = document.getElementById("cfg-depths");
+        const depthModeEl = document.getElementById("cfg-depthMode");
+        depthsInput.addEventListener("input", () => {
+          state.depths = parseDepths(depthsInput.value);
+          redraw();
+        });
+        depthsInput.addEventListener("change", () => {
+          state.depths = parseDepths(depthsInput.value);
+          redraw();
+        });
+        depthModeEl.addEventListener("change", () => {
+          state.depthMode = depthModeEl.value;
+          redraw();
+        });
+        document.querySelectorAll("button[data-depth]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            depthsInput.value = btn.dataset.depth;
+            state.depths = parseDepths(btn.dataset.depth);
+            if (btn.dataset.mode) {
+              state.depthMode = btn.dataset.mode;
+              depthModeEl.value = btn.dataset.mode;
+            }
+            redraw();
+          });
+        });
+
+        document.getElementById("btn-resample").addEventListener("click", () => {
+          let nextSeed = state.seed;
+          while (nextSeed === state.seed) {
+            nextSeed = Math.floor(Math.random() * 1000) + 1;
+          }
+          state.seed = nextSeed;
+          document.getElementById("cfg-seed").value = String(nextSeed);
+          redraw();
+        });
+
+        const floorPeriodEl = document.getElementById("cfg-floorPeriod");
+        floorPeriodEl.addEventListener("input", () => {
+          const p = Number(floorPeriodEl.value);
+          state.floorPeriodX = p;
+          state.floorPeriodZ = p;
+          redraw();
+        });
+
+        for (const selId of ["floorPattern", "overheadProjection", "overheadTracking"]) {
+          const el = document.getElementById(`cfg-${selId}`);
+          el.addEventListener("change", () => {
+            state[selId] = el.value;
+            redraw();
+          });
+        }
+
+        document.getElementById("cfg-binocularInOverhead").addEventListener("change", (e) => {
+          state.binocularInOverhead = e.target.checked;
+          redraw();
+        });
+
+        const playBtn = document.getElementById("btn-play");
+        const mousePosEl = document.getElementById("cfg-mousePos");
+        function tick(ts) {
+          if (!playing) return;
+          if (lastT !== null) {
+            const dt = Math.min(0.05, (ts - lastT) / 1000);
+            state.mousePos = (state.mousePos + state.speed * dt) % 300;
+            mousePosEl.value = String(state.mousePos);
+            redraw();
+          }
+          lastT = ts;
+          requestAnimationFrame(tick);
+        }
+
+        playBtn.addEventListener("click", () => {
+          playing = !playing;
+          playBtn.textContent = playing ? "Pause" : "Play";
+          lastT = null;
+          if (playing) requestAnimationFrame(tick);
+        });
+
+        document.getElementById("btn-reset").addEventListener("click", () => {
+          state.mousePos = 0;
+          mousePosEl.value = "0";
+          redraw();
+        });
+
+        function downloadDataUrl(url, filename) {
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          a.click();
+        }
+
+        function exportSingleColumn(view) {
+          redraw();
+          const pad = 24;
+          const rowGap = 24;
+          const leftColW = rowCanvases.length > 1 ? 110 : 0;
+          const comp = document.createElement("canvas");
+          comp.width = pad * 2 + leftColW + PANEL_W;
+          comp.height = pad * 2 + rowCanvases.length * PANEL_H + Math.max(0, rowCanvases.length - 1) * rowGap;
+          const ctx = comp.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, comp.width, comp.height);
+          ctx.fillStyle = "#111111";
+          ctx.font = '500 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          for (let r = 0; r < rowCanvases.length; r++) {
+            const row = rowCanvases[r];
+            const y = pad + r * (PANEL_H + rowGap);
+            if (rowCanvases.length > 1) {
+              ctx.fillText(row.label, pad + leftColW - 18, y + PANEL_H / 2);
+            }
+            ctx.drawImage(view === "overhead" ? row.canvasO : row.canvasA, pad + leftColW, y);
+          }
+          downloadDataUrl(
+            comp.toDataURL("image/png"),
+            `vr_${view}_d${state.depths.join("-")}_z${state.mousePos.toFixed(1)}.png`
+          );
+        }
+
+        function renderGridCompositeCanvas({ showPos = false } = {}) {
+          redraw();
+          const pad = 32;
+          const colGap = 36;
+          const rowGap = 36;
+          const leftColW = 136;
+          const headerH = 72;
+          const footerH = showPos ? 46 : 0;
+          const comp = document.createElement("canvas");
+          let totalW = pad * 2 + leftColW + PANEL_W * 2 + colGap;
+          let totalH =
+            pad * 2 +
+            headerH +
+            rowCanvases.length * PANEL_H +
+            Math.max(0, rowCanvases.length - 1) * rowGap +
+            footerH;
+          totalW += totalW % 2;
+          totalH += totalH % 2;
+          comp.width = totalW;
+          comp.height = totalH;
+
+          const ctx = comp.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, totalW, totalH);
+          ctx.fillStyle = "#111111";
+          ctx.font = '500 36px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const xA = pad + leftColW;
+          const xO = xA + PANEL_W + colGap;
+          ctx.fillText("Animal's perspective", xA + PANEL_W / 2, pad + headerH * 0.45);
+          ctx.fillText("Viewed from above", xO + PANEL_W / 2, pad + headerH * 0.45);
+
+          ctx.font = '500 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+          ctx.textAlign = "right";
+          for (let r = 0; r < rowCanvases.length; r++) {
+            const row = rowCanvases[r];
+            const y = pad + headerH + r * (PANEL_H + rowGap);
+            ctx.fillText(row.label, xA - 24, y + PANEL_H / 2);
+            ctx.drawImage(row.canvasA, xA, y);
+            ctx.drawImage(row.canvasO, xO, y);
+          }
+
+          if (showPos) {
+            ctx.fillStyle = "#555555";
+            ctx.font = '400 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+            ctx.textAlign = "right";
+            ctx.textBaseline = "bottom";
+            ctx.fillText(`z = ${state.mousePos.toFixed(1)} cm`, totalW - pad, totalH - 12);
+          }
+          return comp;
+        }
+
+        document.getElementById("btn-save-animal").addEventListener("click", () => exportSingleColumn("animal"));
+        document.getElementById("btn-save-overhead").addEventListener("click", () => exportSingleColumn("overhead"));
+        document.getElementById("btn-save-pair").addEventListener("click", () => {
+          const comp = renderGridCompositeCanvas({
+            showPos: document.getElementById("cfg-exportShowPos").checked,
+          });
+          downloadDataUrl(
+            comp.toDataURL("image/png"),
+            `vr_grid_d${state.depths.join("-")}_z${state.mousePos.toFixed(1)}.png`
+          );
+        });
+
+        function buildCurrentGridSVG() {
+          const rows = getRows().map((r) => ({
+            label: r.label,
+            config: { ...state, depths: r.depths },
+          }));
+          const showPos = document.getElementById("cfg-exportShowPos").checked;
+          const floorImages = rows.map((row) => {
+            if (row.config.floorPattern === "checkerboard") return {};
+            return {
+              animal: vr.renderFloorOnlyDataURL(row.config, "animal"),
+              overhead: vr.renderFloorOnlyDataURL(row.config, "overhead"),
+            };
+          });
+          return renderGridSVG(rows, {
+            width: PANEL_W,
+            height: PANEL_H,
+            labels: true,
+            footerText: showPos ? `z = ${state.mousePos.toFixed(1)} cm` : "",
+            floorImages,
+          });
+        }
+
+        const svgBtn = document.getElementById("btn-save-svg");
+        const pdfBtn = document.getElementById("btn-save-pdf");
+
+        svgBtn.addEventListener("click", () => {
+          const { svg } = buildCurrentGridSVG();
+          const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+          const objUrl = URL.createObjectURL(blob);
+          downloadDataUrl(
+            objUrl,
+            `vr_grid_d${state.depths.join("-")}_z${state.mousePos.toFixed(1)}.svg`
+          );
+          setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+          exportStatusEl.textContent = "Saved SVG.";
+        });
+
+        pdfBtn.addEventListener("click", async () => {
+          pdfBtn.disabled = true;
+          try {
+            exportStatusEl.textContent = "Generating vector PDF...";
+            const { svg, width, height } = buildCurrentGridSVG();
+            const res = await fetch("/api/export-pdf", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ svg, width, height }),
+            });
+            if (!res.ok) throw new Error(await res.text());
+            const pdfBlob = await res.blob();
+            const objUrl = URL.createObjectURL(pdfBlob);
+            downloadDataUrl(
+              objUrl,
+              `vr_grid_d${state.depths.join("-")}_z${state.mousePos.toFixed(1)}.pdf`
+            );
+            setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+            exportStatusEl.textContent = "Saved PDF.";
+          } catch (err) {
+            exportStatusEl.textContent = `PDF export failed: ${err.message || err}`;
+          } finally {
+            pdfBtn.disabled = false;
+          }
+        });
+
+        document.getElementById("btn-copy-json").addEventListener("click", async () => {
+          const { speed, depthMode, ...cleanCfg } = state;
+          await navigator.clipboard.writeText(JSON.stringify(cleanCfg, null, 2));
+        });
+
+        const mp4Btn = document.getElementById("btn-save-mp4");
+        const gifBtn = document.getElementById("btn-save-gif");
+        const cancelExportBtn = document.getElementById("btn-cancel-export");
+        const exportStatusEl = document.getElementById("export-status");
+        let exportCancelled = false;
+
+        cancelExportBtn.addEventListener("click", () => {
+          exportCancelled = true;
+          exportStatusEl.textContent = "Cancelling...";
+        });
+
+        function canvasToPngBlob(canvas) {
+          return new Promise((resolve, reject) => {
+            canvas.toBlob((blob) => {
+              if (blob) resolve(blob);
+              else reject(new Error("Failed to encode canvas PNG"));
+            }, "image/png");
+          });
+        }
+
+        async function exportMovie(format) {
+          const duration = Math.min(60, Math.max(0.5, Number(document.getElementById("cfg-exportDuration").value) || 8));
+          const fps = Math.min(60, Math.max(5, Math.round(Number(document.getElementById("cfg-exportFps").value) || 30)));
+          const startZero = document.getElementById("cfg-exportStartZero").checked;
+          const showPos = document.getElementById("cfg-exportShowPos").checked;
+          const nFrames = Math.max(2, Math.round(duration * fps));
+
+          if (playing) {
+            playing = false;
+            playBtn.textContent = "Play";
+          }
+
+          exportCancelled = false;
+          mp4Btn.disabled = true;
+          gifBtn.disabled = true;
+          cancelExportBtn.style.display = "";
+          const origMousePos = state.mousePos;
+          const z0 = startZero ? 0 : origMousePos;
+          let jobId = null;
+
+          try {
+            exportStatusEl.textContent = "Starting export...";
+            const startRes = await fetch("/api/movie/start", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ format, fps }),
+            });
+            if (!startRes.ok) {
+              throw new Error(await startRes.text());
+            }
+            ({ jobId } = await startRes.json());
+
+            for (let i = 0; i < nFrames; i++) {
+              if (exportCancelled) {
+                await fetch(`/api/movie/cancel?jobId=${encodeURIComponent(jobId)}`, { method: "POST" });
+                jobId = null;
+                exportStatusEl.textContent = "Export cancelled.";
+                return;
+              }
+              state.mousePos = z0 + state.speed * (i / fps);
+              mousePosEl.value = String(state.mousePos);
+              const comp = renderGridCompositeCanvas({ showPos });
+              const pngBlob = await canvasToPngBlob(comp);
+              const frameRes = await fetch(
+                `/api/movie/frame?jobId=${encodeURIComponent(jobId)}&idx=${i}`,
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/octet-stream" },
+                  body: pngBlob,
+                }
+              );
+              if (!frameRes.ok) {
+                throw new Error(await frameRes.text());
+              }
+              exportStatusEl.textContent = `Rendering ${i + 1} / ${nFrames}...`;
+              await new Promise((r) => setTimeout(r, 0));
+            }
+
+            exportStatusEl.textContent = `Encoding ${format.toUpperCase()}...`;
+            const finishRes = await fetch(`/api/movie/finish?jobId=${encodeURIComponent(jobId)}`, {
+              method: "POST",
+            });
+            jobId = null;
+            if (!finishRes.ok) {
+              throw new Error(await finishRes.text());
+            }
+            const movieBlob = await finishRes.blob();
+            const objUrl = URL.createObjectURL(movieBlob);
+            downloadDataUrl(
+              objUrl,
+              `vr_movie_d${state.depths.join("-")}_${duration}s_${fps}fps.${format}`
+            );
+            setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+            exportStatusEl.textContent = `Saved ${format.toUpperCase()} (${nFrames} frames).`;
+          } catch (err) {
+            if (jobId) {
+              await fetch(`/api/movie/cancel?jobId=${encodeURIComponent(jobId)}`, { method: "POST" }).catch(() => {});
+            }
+            exportStatusEl.textContent = `Export failed: ${err.message || err}`;
+          } finally {
+            state.mousePos = origMousePos;
+            mousePosEl.value = String(origMousePos);
+            redraw();
+            mp4Btn.disabled = false;
+            gifBtn.disabled = false;
+            cancelExportBtn.style.display = "none";
+          }
+        }
+
+        mp4Btn.addEventListener("click", () => exportMovie("mp4"));
+        gifBtn.addEventListener("click", () => exportMovie("gif"));
+
+        redraw();
+      }
+    </script>
+  </body>
+</html>
