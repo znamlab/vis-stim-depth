@@ -1,5 +1,9 @@
+import os
 import numpy as np
 import pandas as pd
+
+# Write outputs next to this script, whatever the current working directory
+OUTPUT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 '''
 We want to generate a sequence of 400 numbers in pulses per second to the motor. 
@@ -13,9 +17,11 @@ which means 800 steps per rev. The wheel is 10.5 cm radius.
 MIN_SPEED = 4
 MAX_SPEED = 64
 N_SPEEDS = 5
-RUNNING_SPEEDS = [4, 8, 16, 32, 64]
+RUNNING_SPEEDS = [4, 8, 16, 32, 64] # full range of speeds for recording
+# RUNNING_SPEEDS = [8, 16, 32] # truncated range for habituating mouse to motor
 OPTIC_FLOWS = [1, 4, 16, 64, 256, 1024]
-N_CORRIDORS = 400
+# OPTIC_FLOWS = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024] # expanded range
+N_CORRIDORS = 180
 STEPS_PER_REV = 200
 MICROSTEPPING = 1/4
 WHEEL_RADIUS = 10.5
@@ -67,7 +73,7 @@ def random_k_values_from_list(values, k, output_file="speeds_stepss.csv"):
 
 
 single_trial = trial_values(OPTIC_FLOWS, RUNNING_SPEEDS, steps_per_rev=true_steps_per_rev)
-stim_df = pseudo_random_sequence(OPTIC_FLOWS, RUNNING_SPEEDS, 1, randomise=False, output_file="steppersec_depth_combinations.csv", steps_per_rev=true_steps_per_rev)
+stim_df = pseudo_random_sequence(OPTIC_FLOWS, RUNNING_SPEEDS, 20, randomise=False, output_file=os.path.join(OUTPUT_DIR, "steppersec_depth_combinations.csv"), steps_per_rev=true_steps_per_rev)
 print(stim_df.depth.describe())
 print(stim_df.sps.describe())
 print(f'Min depth: ')

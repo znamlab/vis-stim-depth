@@ -2304,7 +2304,7 @@ it.Value.Item4 as EyeZ
                   </Expression>
                   <Expression xsi:type="Combinator">
                     <Combinator xsi:type="p1:CopyFile">
-                      <p1:SourcePath>D:\code\vis-stim-depth\steppersec_depth_combinations.csv</p1:SourcePath>
+                      <p1:SourcePath>D:\code\vis-stim-depth\Arduino\steppersec_depth_combinations.csv</p1:SourcePath>
                       <p1:DestinationPath>D:\data\PZAG16.3c\S20251209\R135523_SpheresTubeMotor\\steppersec_depth_combinations.csv</p1:DestinationPath>
                       <p1:Overwrite>false</p1:Overwrite>
                     </Combinator>
@@ -3055,7 +3055,7 @@ Item3 as Count
                                     </Expression>
                                     <Expression xsi:type="Disable">
                                       <Builder xsi:type="io:CsvReader">
-                                        <io:FileName>D:\code\vis-stim-depth\steppersec_depth_combinations.csv</io:FileName>
+                                        <io:FileName>D:\code\vis-stim-depth\Arduino\steppersec_depth_combinations.csv</io:FileName>
                                         <io:ListSeparator />
                                         <io:ScanPattern>%i,%i,%i,%f,%f,%f</io:ScanPattern>
                                         <io:SkipRows>1</io:SkipRows>
@@ -3074,7 +3074,7 @@ it.Item6 as ExpectedOF)</scr:Expression>
                                       <Builder xsi:type="WorkflowOutput" />
                                     </Expression>
                                     <Expression xsi:type="io:CsvReader">
-                                      <io:FileName>D:\code\vis-stim-depth\steppersec_depth_combinations.csv</io:FileName>
+                                      <io:FileName>D:\code\vis-stim-depth\Arduino\steppersec_depth_combinations.csv</io:FileName>
                                       <io:ListSeparator />
                                       <io:ScanPattern>%i,%i,%i,%f,%f,%f</io:ScanPattern>
                                       <io:SkipRows>1</io:SkipRows>
