@@ -69,10 +69,10 @@
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="p1:MetadataSource">
           <p1:ExpInfo>
-            <p1:Animal>test</p1:Animal>
+            <p1:Animal>PZAG22.1f</p1:Animal>
             <p1:RootDirectory>D:\data</p1:RootDirectory>
           </p1:ExpInfo>
-          <p1:Animal>test</p1:Animal>
+          <p1:Animal>PZAG22.1f</p1:Animal>
           <p1:RootDirectory>D:\data</p1:RootDirectory>
         </Combinator>
       </Expression>
@@ -482,7 +482,7 @@ it.Timestamp.Second&lt;10? ("0"+it.Timestamp.Second.ToString()):(it.Timestamp.Se
             </Expression>
             <Expression xsi:type="Combinator">
               <Combinator xsi:type="dsp:MatrixWriter">
-                <dsp:Path>D:\data\test\S20250320\R104210_SpheresPermTubeReward\\harpmessage.bin</dsp:Path>
+                <dsp:Path>D:\data\PZAG22.1f\S20260318\R134656_SpheresPermTubeReward\\harpmessage.bin</dsp:Path>
                 <dsp:Suffix>None</dsp:Suffix>
                 <dsp:Overwrite>false</dsp:Overwrite>
                 <dsp:Layout>ColumnMajor</dsp:Layout>
@@ -711,351 +711,413 @@ it.Timestamp.Second&lt;10? ("0"+it.Timestamp.Second.ToString()):(it.Timestamp.Se
         </Workflow>
       </Expression>
       <Expression xsi:type="GroupWorkflow">
-        <Name>DoEverything</Name>
+        <Name>InitBonvision3D</Name>
         <Workflow>
           <Nodes>
-            <Expression xsi:type="GroupWorkflow">
-              <Name>InitBonvision3D</Name>
-              <Workflow>
-                <Nodes>
-                  <Expression xsi:type="ExternalizedMapping">
-                    <Property Name="WindowState" />
-                    <Property Name="DisplayDevice" />
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="gl:CreateWindow">
-                      <gl:Width>640</gl:Width>
-                      <gl:Height>480</gl:Height>
-                      <gl:VSync>Off</gl:VSync>
-                      <gl:SwapSync>false</gl:SwapSync>
-                      <gl:ClearColor>Gray</gl:ClearColor>
-                      <gl:ClearMask>DepthBufferBit ColorBufferBit</gl:ClearMask>
-                      <gl:CursorVisible>true</gl:CursorVisible>
-                      <gl:Location xsi:nil="true" />
-                      <gl:WindowBorder>Resizable</gl:WindowBorder>
-                      <gl:WindowState>Fullscreen</gl:WindowState>
-                      <gl:DisplayDevice>Primary</gl:DisplayDevice>
-                      <gl:TargetRenderFrequency>140</gl:TargetRenderFrequency>
-                      <gl:TargetUpdateFrequency xsi:nil="true" />
-                      <gl:RenderState />
-                      <gl:GraphicsMode>
-                        <gl:ColorFormat>
-                          <gl:Red>8</gl:Red>
-                          <gl:Green>8</gl:Green>
-                          <gl:Blue>8</gl:Blue>
-                          <gl:Alpha>8</gl:Alpha>
-                        </gl:ColorFormat>
-                        <gl:Depth>16</gl:Depth>
-                        <gl:Stencil>0</gl:Stencil>
-                        <gl:Samples>0</gl:Samples>
-                        <gl:AccumulatorFormat>
-                          <gl:Red>0</gl:Red>
-                          <gl:Green>0</gl:Green>
-                          <gl:Blue>0</gl:Blue>
-                          <gl:Alpha>0</gl:Alpha>
-                        </gl:AccumulatorFormat>
-                        <gl:Buffers>2</gl:Buffers>
-                        <gl:Stereo>false</gl:Stereo>
-                      </gl:GraphicsMode>
-                    </Combinator>
-                  </Expression>
-                  <Expression xsi:type="IncludeWorkflow" Path="BonVision:Primitives.BonVisionResources.bonsai" />
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="gl:ShaderResources">
-                      <gl:Shaders />
-                    </Combinator>
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="gl:MeshResources">
-                      <gl:Meshes>
-                        <gl:MeshConfiguration xsi:type="gl:TexturedModel">
-                          <gl:Name>sphere</gl:Name>
-                          <gl:FileName>..\..\Objects\sphere.obj</gl:FileName>
-                        </gl:MeshConfiguration>
-                      </gl:Meshes>
-                    </Combinator>
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="gl:TextureResources">
-                      <gl:Textures>
-                        <gl:TextureConfiguration xsi:type="gl:ImageTexture">
-                          <gl:Name>fwn1</gl:Name>
-                          <gl:Width xsi:nil="true" />
-                          <gl:Height xsi:nil="true" />
-                          <gl:InternalFormat>Rgba</gl:InternalFormat>
-                          <gl:WrapS>Repeat</gl:WrapS>
-                          <gl:WrapT>Repeat</gl:WrapT>
-                          <gl:MinFilter>Linear</gl:MinFilter>
-                          <gl:MagFilter>Linear</gl:MagFilter>
-                          <gl:FileName>Textures\fwn1.jpg</gl:FileName>
-                          <gl:ColorType>Unchanged</gl:ColorType>
-                          <gl:FlipMode>Vertical</gl:FlipMode>
-                        </gl:TextureConfiguration>
-                        <gl:TextureConfiguration xsi:type="gl:ImageTexture">
-                          <gl:Name>fwn2</gl:Name>
-                          <gl:Width xsi:nil="true" />
-                          <gl:Height xsi:nil="true" />
-                          <gl:InternalFormat>Rgba</gl:InternalFormat>
-                          <gl:WrapS>Repeat</gl:WrapS>
-                          <gl:WrapT>Repeat</gl:WrapT>
-                          <gl:MinFilter>Linear</gl:MinFilter>
-                          <gl:MagFilter>Linear</gl:MagFilter>
-                          <gl:FileName>Textures\fwn2.jpg</gl:FileName>
-                          <gl:ColorType>Unchanged</gl:ColorType>
-                          <gl:FlipMode>Vertical</gl:FlipMode>
-                        </gl:TextureConfiguration>
-                        <gl:TextureConfiguration xsi:type="gl:ImageTexture">
-                          <gl:Name>fwn3</gl:Name>
-                          <gl:Width xsi:nil="true" />
-                          <gl:Height xsi:nil="true" />
-                          <gl:InternalFormat>Rgba</gl:InternalFormat>
-                          <gl:WrapS>Repeat</gl:WrapS>
-                          <gl:WrapT>Repeat</gl:WrapT>
-                          <gl:MinFilter>Linear</gl:MinFilter>
-                          <gl:MagFilter>Linear</gl:MagFilter>
-                          <gl:FileName>Textures\fwn3.jpg</gl:FileName>
-                          <gl:ColorType>Unchanged</gl:ColorType>
-                          <gl:FlipMode>Vertical</gl:FlipMode>
-                        </gl:TextureConfiguration>
-                        <gl:TextureConfiguration xsi:type="gl:ImageTexture">
-                          <gl:Name>fwn4</gl:Name>
-                          <gl:Width xsi:nil="true" />
-                          <gl:Height xsi:nil="true" />
-                          <gl:InternalFormat>Rgba</gl:InternalFormat>
-                          <gl:WrapS>Repeat</gl:WrapS>
-                          <gl:WrapT>Repeat</gl:WrapT>
-                          <gl:MinFilter>Linear</gl:MinFilter>
-                          <gl:MagFilter>Linear</gl:MagFilter>
-                          <gl:FileName>Textures\fwn4.jpg</gl:FileName>
-                          <gl:ColorType>Unchanged</gl:ColorType>
-                          <gl:FlipMode>Vertical</gl:FlipMode>
-                        </gl:TextureConfiguration>
-                        <gl:TextureConfiguration xsi:type="gl:ImageTexture">
-                          <gl:Name>grayEnd</gl:Name>
-                          <gl:Width xsi:nil="true" />
-                          <gl:Height xsi:nil="true" />
-                          <gl:InternalFormat>Rgba</gl:InternalFormat>
-                          <gl:WrapS>Repeat</gl:WrapS>
-                          <gl:WrapT>Repeat</gl:WrapT>
-                          <gl:MinFilter>Linear</gl:MinFilter>
-                          <gl:MagFilter>Linear</gl:MagFilter>
-                          <gl:FileName>Textures\grayEnd.jpg</gl:FileName>
-                          <gl:ColorType>Unchanged</gl:ColorType>
-                          <gl:FlipMode>Vertical</gl:FlipMode>
-                        </gl:TextureConfiguration>
-                        <gl:TextureConfiguration xsi:type="gl:ImageTexture">
-                          <gl:Name>horGrat</gl:Name>
-                          <gl:Width xsi:nil="true" />
-                          <gl:Height xsi:nil="true" />
-                          <gl:InternalFormat>Rgba</gl:InternalFormat>
-                          <gl:WrapS>Repeat</gl:WrapS>
-                          <gl:WrapT>Repeat</gl:WrapT>
-                          <gl:MinFilter>Linear</gl:MinFilter>
-                          <gl:MagFilter>Linear</gl:MagFilter>
-                          <gl:FileName>Textures\horGrat.jpg</gl:FileName>
-                          <gl:ColorType>Unchanged</gl:ColorType>
-                          <gl:FlipMode>Vertical</gl:FlipMode>
-                        </gl:TextureConfiguration>
-                        <gl:TextureConfiguration xsi:type="gl:ImageTexture">
-                          <gl:Name>plaid</gl:Name>
-                          <gl:Width xsi:nil="true" />
-                          <gl:Height xsi:nil="true" />
-                          <gl:InternalFormat>Rgba</gl:InternalFormat>
-                          <gl:WrapS>Repeat</gl:WrapS>
-                          <gl:WrapT>Repeat</gl:WrapT>
-                          <gl:MinFilter>Linear</gl:MinFilter>
-                          <gl:MagFilter>Linear</gl:MagFilter>
-                          <gl:FileName>Textures\plaid.jpg</gl:FileName>
-                          <gl:ColorType>Unchanged</gl:ColorType>
-                          <gl:FlipMode>Vertical</gl:FlipMode>
-                        </gl:TextureConfiguration>
-                        <gl:TextureConfiguration xsi:type="gl:ImageTexture">
-                          <gl:Name>vertGrat</gl:Name>
-                          <gl:Width xsi:nil="true" />
-                          <gl:Height xsi:nil="true" />
-                          <gl:InternalFormat>Rgba</gl:InternalFormat>
-                          <gl:WrapS>Repeat</gl:WrapS>
-                          <gl:WrapT>Repeat</gl:WrapT>
-                          <gl:MinFilter>Linear</gl:MinFilter>
-                          <gl:MagFilter>Linear</gl:MagFilter>
-                          <gl:FileName>Textures\vertGrat.jpg</gl:FileName>
-                          <gl:ColorType>Unchanged</gl:ColorType>
-                          <gl:FlipMode>Vertical</gl:FlipMode>
-                        </gl:TextureConfiguration>
-                        <gl:TextureConfiguration xsi:type="gl:ImageTexture">
-                          <gl:Name>wider_plaid</gl:Name>
-                          <gl:Width xsi:nil="true" />
-                          <gl:Height xsi:nil="true" />
-                          <gl:InternalFormat>Rgba</gl:InternalFormat>
-                          <gl:WrapS>Repeat</gl:WrapS>
-                          <gl:WrapT>Repeat</gl:WrapT>
-                          <gl:MinFilter>Linear</gl:MinFilter>
-                          <gl:MagFilter>Linear</gl:MagFilter>
-                          <gl:FileName>Textures\wider_plaid.png</gl:FileName>
-                          <gl:ColorType>Unchanged</gl:ColorType>
-                          <gl:FlipMode>Vertical</gl:FlipMode>
-                        </gl:TextureConfiguration>
-                        <gl:TextureConfiguration xsi:type="gl:ImageTexture">
-                          <gl:Name>longer_plaid</gl:Name>
-                          <gl:Width xsi:nil="true" />
-                          <gl:Height xsi:nil="true" />
-                          <gl:InternalFormat>Rgba</gl:InternalFormat>
-                          <gl:WrapS>Repeat</gl:WrapS>
-                          <gl:WrapT>Repeat</gl:WrapT>
-                          <gl:MinFilter>Linear</gl:MinFilter>
-                          <gl:MagFilter>Linear</gl:MagFilter>
-                          <gl:FileName>Textures\longer_plaid.png</gl:FileName>
-                          <gl:ColorType>Unchanged</gl:ColorType>
-                          <gl:FlipMode>Vertical</gl:FlipMode>
-                        </gl:TextureConfiguration>
-                        <gl:TextureConfiguration xsi:type="gl:ImageTexture">
-                          <gl:Name>highf_plaid</gl:Name>
-                          <gl:Width xsi:nil="true" />
-                          <gl:Height xsi:nil="true" />
-                          <gl:InternalFormat>Rgba</gl:InternalFormat>
-                          <gl:WrapS>Repeat</gl:WrapS>
-                          <gl:WrapT>Repeat</gl:WrapT>
-                          <gl:MinFilter>Linear</gl:MinFilter>
-                          <gl:MagFilter>Linear</gl:MagFilter>
-                          <gl:FileName>Textures\highf_plaid.png</gl:FileName>
-                          <gl:ColorType>Unchanged</gl:ColorType>
-                          <gl:FlipMode>Vertical</gl:FlipMode>
-                        </gl:TextureConfiguration>
-                        <gl:TextureConfiguration xsi:type="gl:ImageTexture">
-                          <gl:Name>highf_Y_plaid</gl:Name>
-                          <gl:Width xsi:nil="true" />
-                          <gl:Height xsi:nil="true" />
-                          <gl:InternalFormat>Rgba</gl:InternalFormat>
-                          <gl:WrapS>Repeat</gl:WrapS>
-                          <gl:WrapT>Repeat</gl:WrapT>
-                          <gl:MinFilter>Linear</gl:MinFilter>
-                          <gl:MagFilter>Linear</gl:MagFilter>
-                          <gl:FileName>Textures\highf_Y_plaid.jpg</gl:FileName>
-                          <gl:ColorType>Unchanged</gl:ColorType>
-                          <gl:FlipMode>Vertical</gl:FlipMode>
-                        </gl:TextureConfiguration>
-                        <gl:TextureConfiguration xsi:type="gl:ImageTexture">
-                          <gl:Name>highf_X_plaid</gl:Name>
-                          <gl:Width xsi:nil="true" />
-                          <gl:Height xsi:nil="true" />
-                          <gl:InternalFormat>Rgba</gl:InternalFormat>
-                          <gl:WrapS>Repeat</gl:WrapS>
-                          <gl:WrapT>Repeat</gl:WrapT>
-                          <gl:MinFilter>Linear</gl:MinFilter>
-                          <gl:MagFilter>Linear</gl:MagFilter>
-                          <gl:FileName>Textures\highf_X_plaid.jpg</gl:FileName>
-                          <gl:ColorType>Unchanged</gl:ColorType>
-                          <gl:FlipMode>Vertical</gl:FlipMode>
-                        </gl:TextureConfiguration>
-                      </gl:Textures>
-                    </Combinator>
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="res:LoadResources" />
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="gl:RenderFrame" />
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="rx:ElementIndex" />
-                  </Expression>
-                  <Expression xsi:type="MemberSelector">
-                    <Selector>Index</Selector>
-                  </Expression>
-                  <Expression xsi:type="rx:PublishSubject">
-                    <Name>FrameIndex</Name>
-                  </Expression>
-                  <Expression xsi:type="SubscribeSubject">
-                    <Name>sequence</Name>
-                  </Expression>
-                  <Expression xsi:type="MemberSelector">
-                    <Selector>Count</Selector>
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="rx:WithLatestFrom" />
-                  </Expression>
-                  <Expression xsi:type="Mod" />
-                  <Expression xsi:type="rx:PublishSubject">
-                    <Name>SequenceIndex</Name>
-                  </Expression>
-                  <Expression xsi:type="SubscribeSubject">
-                    <Name>sequence</Name>
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="rx:WithLatestFrom" />
-                  </Expression>
-                  <Expression xsi:type="scr:ExpressionTransform">
-                    <scr:Name>Rename</scr:Name>
-                    <scr:Expression>new(
+            <Expression xsi:type="ExternalizedMapping">
+              <Property Name="WindowState" />
+              <Property Name="DisplayDevice" />
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="gl:CreateWindow">
+                <gl:Width>640</gl:Width>
+                <gl:Height>480</gl:Height>
+                <gl:VSync>Off</gl:VSync>
+                <gl:SwapSync>false</gl:SwapSync>
+                <gl:ClearColor>Gray</gl:ClearColor>
+                <gl:ClearMask>DepthBufferBit ColorBufferBit</gl:ClearMask>
+                <gl:CursorVisible>true</gl:CursorVisible>
+                <gl:Location xsi:nil="true" />
+                <gl:WindowBorder>Resizable</gl:WindowBorder>
+                <gl:WindowState>Fullscreen</gl:WindowState>
+                <gl:DisplayDevice>Primary</gl:DisplayDevice>
+                <gl:TargetRenderFrequency>140</gl:TargetRenderFrequency>
+                <gl:TargetUpdateFrequency xsi:nil="true" />
+                <gl:RenderState />
+                <gl:GraphicsMode>
+                  <gl:ColorFormat>
+                    <gl:Red>8</gl:Red>
+                    <gl:Green>8</gl:Green>
+                    <gl:Blue>8</gl:Blue>
+                    <gl:Alpha>8</gl:Alpha>
+                  </gl:ColorFormat>
+                  <gl:Depth>16</gl:Depth>
+                  <gl:Stencil>0</gl:Stencil>
+                  <gl:Samples>0</gl:Samples>
+                  <gl:AccumulatorFormat>
+                    <gl:Red>0</gl:Red>
+                    <gl:Green>0</gl:Green>
+                    <gl:Blue>0</gl:Blue>
+                    <gl:Alpha>0</gl:Alpha>
+                  </gl:AccumulatorFormat>
+                  <gl:Buffers>2</gl:Buffers>
+                  <gl:Stereo>false</gl:Stereo>
+                </gl:GraphicsMode>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="IncludeWorkflow" Path="BonVision:Primitives.BonVisionResources.bonsai" />
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="gl:ShaderResources">
+                <gl:Shaders />
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="gl:MeshResources">
+                <gl:Meshes>
+                  <gl:MeshConfiguration xsi:type="gl:TexturedModel">
+                    <gl:Name>sphere</gl:Name>
+                    <gl:FileName>..\..\Objects\sphere.obj</gl:FileName>
+                  </gl:MeshConfiguration>
+                </gl:Meshes>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="gl:TextureResources">
+                <gl:Textures>
+                  <gl:TextureConfiguration xsi:type="gl:ImageTexture">
+                    <gl:Name>fwn1</gl:Name>
+                    <gl:Width xsi:nil="true" />
+                    <gl:Height xsi:nil="true" />
+                    <gl:InternalFormat>Rgba</gl:InternalFormat>
+                    <gl:WrapS>Repeat</gl:WrapS>
+                    <gl:WrapT>Repeat</gl:WrapT>
+                    <gl:MinFilter>Linear</gl:MinFilter>
+                    <gl:MagFilter>Linear</gl:MagFilter>
+                    <gl:FileName>Textures\fwn1.jpg</gl:FileName>
+                    <gl:ColorType>Unchanged</gl:ColorType>
+                    <gl:FlipMode>Vertical</gl:FlipMode>
+                  </gl:TextureConfiguration>
+                  <gl:TextureConfiguration xsi:type="gl:ImageTexture">
+                    <gl:Name>fwn2</gl:Name>
+                    <gl:Width xsi:nil="true" />
+                    <gl:Height xsi:nil="true" />
+                    <gl:InternalFormat>Rgba</gl:InternalFormat>
+                    <gl:WrapS>Repeat</gl:WrapS>
+                    <gl:WrapT>Repeat</gl:WrapT>
+                    <gl:MinFilter>Linear</gl:MinFilter>
+                    <gl:MagFilter>Linear</gl:MagFilter>
+                    <gl:FileName>Textures\fwn2.jpg</gl:FileName>
+                    <gl:ColorType>Unchanged</gl:ColorType>
+                    <gl:FlipMode>Vertical</gl:FlipMode>
+                  </gl:TextureConfiguration>
+                  <gl:TextureConfiguration xsi:type="gl:ImageTexture">
+                    <gl:Name>fwn3</gl:Name>
+                    <gl:Width xsi:nil="true" />
+                    <gl:Height xsi:nil="true" />
+                    <gl:InternalFormat>Rgba</gl:InternalFormat>
+                    <gl:WrapS>Repeat</gl:WrapS>
+                    <gl:WrapT>Repeat</gl:WrapT>
+                    <gl:MinFilter>Linear</gl:MinFilter>
+                    <gl:MagFilter>Linear</gl:MagFilter>
+                    <gl:FileName>Textures\fwn3.jpg</gl:FileName>
+                    <gl:ColorType>Unchanged</gl:ColorType>
+                    <gl:FlipMode>Vertical</gl:FlipMode>
+                  </gl:TextureConfiguration>
+                  <gl:TextureConfiguration xsi:type="gl:ImageTexture">
+                    <gl:Name>fwn4</gl:Name>
+                    <gl:Width xsi:nil="true" />
+                    <gl:Height xsi:nil="true" />
+                    <gl:InternalFormat>Rgba</gl:InternalFormat>
+                    <gl:WrapS>Repeat</gl:WrapS>
+                    <gl:WrapT>Repeat</gl:WrapT>
+                    <gl:MinFilter>Linear</gl:MinFilter>
+                    <gl:MagFilter>Linear</gl:MagFilter>
+                    <gl:FileName>Textures\fwn4.jpg</gl:FileName>
+                    <gl:ColorType>Unchanged</gl:ColorType>
+                    <gl:FlipMode>Vertical</gl:FlipMode>
+                  </gl:TextureConfiguration>
+                  <gl:TextureConfiguration xsi:type="gl:ImageTexture">
+                    <gl:Name>grayEnd</gl:Name>
+                    <gl:Width xsi:nil="true" />
+                    <gl:Height xsi:nil="true" />
+                    <gl:InternalFormat>Rgba</gl:InternalFormat>
+                    <gl:WrapS>Repeat</gl:WrapS>
+                    <gl:WrapT>Repeat</gl:WrapT>
+                    <gl:MinFilter>Linear</gl:MinFilter>
+                    <gl:MagFilter>Linear</gl:MagFilter>
+                    <gl:FileName>Textures\grayEnd.jpg</gl:FileName>
+                    <gl:ColorType>Unchanged</gl:ColorType>
+                    <gl:FlipMode>Vertical</gl:FlipMode>
+                  </gl:TextureConfiguration>
+                  <gl:TextureConfiguration xsi:type="gl:ImageTexture">
+                    <gl:Name>horGrat</gl:Name>
+                    <gl:Width xsi:nil="true" />
+                    <gl:Height xsi:nil="true" />
+                    <gl:InternalFormat>Rgba</gl:InternalFormat>
+                    <gl:WrapS>Repeat</gl:WrapS>
+                    <gl:WrapT>Repeat</gl:WrapT>
+                    <gl:MinFilter>Linear</gl:MinFilter>
+                    <gl:MagFilter>Linear</gl:MagFilter>
+                    <gl:FileName>Textures\horGrat.jpg</gl:FileName>
+                    <gl:ColorType>Unchanged</gl:ColorType>
+                    <gl:FlipMode>Vertical</gl:FlipMode>
+                  </gl:TextureConfiguration>
+                  <gl:TextureConfiguration xsi:type="gl:ImageTexture">
+                    <gl:Name>plaid</gl:Name>
+                    <gl:Width xsi:nil="true" />
+                    <gl:Height xsi:nil="true" />
+                    <gl:InternalFormat>Rgba</gl:InternalFormat>
+                    <gl:WrapS>Repeat</gl:WrapS>
+                    <gl:WrapT>Repeat</gl:WrapT>
+                    <gl:MinFilter>Linear</gl:MinFilter>
+                    <gl:MagFilter>Linear</gl:MagFilter>
+                    <gl:FileName>Textures\plaid.jpg</gl:FileName>
+                    <gl:ColorType>Unchanged</gl:ColorType>
+                    <gl:FlipMode>Vertical</gl:FlipMode>
+                  </gl:TextureConfiguration>
+                  <gl:TextureConfiguration xsi:type="gl:ImageTexture">
+                    <gl:Name>vertGrat</gl:Name>
+                    <gl:Width xsi:nil="true" />
+                    <gl:Height xsi:nil="true" />
+                    <gl:InternalFormat>Rgba</gl:InternalFormat>
+                    <gl:WrapS>Repeat</gl:WrapS>
+                    <gl:WrapT>Repeat</gl:WrapT>
+                    <gl:MinFilter>Linear</gl:MinFilter>
+                    <gl:MagFilter>Linear</gl:MagFilter>
+                    <gl:FileName>Textures\vertGrat.jpg</gl:FileName>
+                    <gl:ColorType>Unchanged</gl:ColorType>
+                    <gl:FlipMode>Vertical</gl:FlipMode>
+                  </gl:TextureConfiguration>
+                  <gl:TextureConfiguration xsi:type="gl:ImageTexture">
+                    <gl:Name>wider_plaid</gl:Name>
+                    <gl:Width xsi:nil="true" />
+                    <gl:Height xsi:nil="true" />
+                    <gl:InternalFormat>Rgba</gl:InternalFormat>
+                    <gl:WrapS>Repeat</gl:WrapS>
+                    <gl:WrapT>Repeat</gl:WrapT>
+                    <gl:MinFilter>Linear</gl:MinFilter>
+                    <gl:MagFilter>Linear</gl:MagFilter>
+                    <gl:FileName>Textures\wider_plaid.png</gl:FileName>
+                    <gl:ColorType>Unchanged</gl:ColorType>
+                    <gl:FlipMode>Vertical</gl:FlipMode>
+                  </gl:TextureConfiguration>
+                  <gl:TextureConfiguration xsi:type="gl:ImageTexture">
+                    <gl:Name>longer_plaid</gl:Name>
+                    <gl:Width xsi:nil="true" />
+                    <gl:Height xsi:nil="true" />
+                    <gl:InternalFormat>Rgba</gl:InternalFormat>
+                    <gl:WrapS>Repeat</gl:WrapS>
+                    <gl:WrapT>Repeat</gl:WrapT>
+                    <gl:MinFilter>Linear</gl:MinFilter>
+                    <gl:MagFilter>Linear</gl:MagFilter>
+                    <gl:FileName>Textures\longer_plaid.png</gl:FileName>
+                    <gl:ColorType>Unchanged</gl:ColorType>
+                    <gl:FlipMode>Vertical</gl:FlipMode>
+                  </gl:TextureConfiguration>
+                  <gl:TextureConfiguration xsi:type="gl:ImageTexture">
+                    <gl:Name>highf_plaid</gl:Name>
+                    <gl:Width xsi:nil="true" />
+                    <gl:Height xsi:nil="true" />
+                    <gl:InternalFormat>Rgba</gl:InternalFormat>
+                    <gl:WrapS>Repeat</gl:WrapS>
+                    <gl:WrapT>Repeat</gl:WrapT>
+                    <gl:MinFilter>Linear</gl:MinFilter>
+                    <gl:MagFilter>Linear</gl:MagFilter>
+                    <gl:FileName>Textures\highf_plaid.png</gl:FileName>
+                    <gl:ColorType>Unchanged</gl:ColorType>
+                    <gl:FlipMode>Vertical</gl:FlipMode>
+                  </gl:TextureConfiguration>
+                  <gl:TextureConfiguration xsi:type="gl:ImageTexture">
+                    <gl:Name>highf_Y_plaid</gl:Name>
+                    <gl:Width xsi:nil="true" />
+                    <gl:Height xsi:nil="true" />
+                    <gl:InternalFormat>Rgba</gl:InternalFormat>
+                    <gl:WrapS>Repeat</gl:WrapS>
+                    <gl:WrapT>Repeat</gl:WrapT>
+                    <gl:MinFilter>Linear</gl:MinFilter>
+                    <gl:MagFilter>Linear</gl:MagFilter>
+                    <gl:FileName>Textures\highf_Y_plaid.jpg</gl:FileName>
+                    <gl:ColorType>Unchanged</gl:ColorType>
+                    <gl:FlipMode>Vertical</gl:FlipMode>
+                  </gl:TextureConfiguration>
+                  <gl:TextureConfiguration xsi:type="gl:ImageTexture">
+                    <gl:Name>highf_X_plaid</gl:Name>
+                    <gl:Width xsi:nil="true" />
+                    <gl:Height xsi:nil="true" />
+                    <gl:InternalFormat>Rgba</gl:InternalFormat>
+                    <gl:WrapS>Repeat</gl:WrapS>
+                    <gl:WrapT>Repeat</gl:WrapT>
+                    <gl:MinFilter>Linear</gl:MinFilter>
+                    <gl:MagFilter>Linear</gl:MagFilter>
+                    <gl:FileName>Textures\highf_X_plaid.jpg</gl:FileName>
+                    <gl:ColorType>Unchanged</gl:ColorType>
+                    <gl:FlipMode>Vertical</gl:FlipMode>
+                  </gl:TextureConfiguration>
+                </gl:Textures>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="res:LoadResources" />
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="gl:RenderFrame" />
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:ElementIndex" />
+            </Expression>
+            <Expression xsi:type="MemberSelector">
+              <Selector>Index</Selector>
+            </Expression>
+            <Expression xsi:type="rx:PublishSubject">
+              <Name>FrameIndex</Name>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>sequence</Name>
+            </Expression>
+            <Expression xsi:type="MemberSelector">
+              <Selector>Count</Selector>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:WithLatestFrom" />
+            </Expression>
+            <Expression xsi:type="Mod" />
+            <Expression xsi:type="rx:PublishSubject">
+              <Name>SequenceIndex</Name>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>sequence</Name>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:WithLatestFrom" />
+            </Expression>
+            <Expression xsi:type="scr:ExpressionTransform">
+              <scr:Name>Rename</scr:Name>
+              <scr:Expression>new(
 it.item2[it.item1] as PhotoQuadColor,
 it.Item1 as SequenceIndex
 )</scr:Expression>
-                  </Expression>
-                  <Expression xsi:type="rx:BehaviorSubject">
-                    <Name>PhotoquadLog</Name>
-                  </Expression>
-                  <Expression xsi:type="SubscribeSubject">
-                    <Name>Mouse Distance</Name>
-                  </Expression>
-                  <Expression xsi:type="SubscribeSubject">
-                    <Name>Mouse Distance</Name>
-                  </Expression>
-                  <Expression xsi:type="rx:BehaviorSubject">
-                    <Name>EyeDistance</Name>
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="rx:CombineLatest" />
-                  </Expression>
-                  <Expression xsi:type="scr:ExpressionTransform">
-                    <scr:Expression>new(
+            </Expression>
+            <Expression xsi:type="rx:BehaviorSubject">
+              <Name>PhotoquadLog</Name>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>Mouse Distance</Name>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>Mouse Distance</Name>
+            </Expression>
+            <Expression xsi:type="rx:BehaviorSubject">
+              <Name>EyeDistance</Name>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:CombineLatest" />
+            </Expression>
+            <Expression xsi:type="scr:ExpressionTransform">
+              <scr:Expression>new(
 Item1 as MouseZ,
 Item2 as EyeZ)</scr:Expression>
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="rx:WithLatestFrom" />
-                  </Expression>
-                  <Expression xsi:type="SubscribeSubject">
-                    <Name>PhotoquadLog</Name>
-                  </Expression>
-                  <Expression xsi:type="SubscribeSubject">
-                    <Name>FrameIndex</Name>
-                  </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="rx:Zip" />
-                  </Expression>
-                  <Expression xsi:type="scr:ExpressionTransform">
-                    <scr:Name>Rename</scr:Name>
-                    <scr:Expression>new(
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:WithLatestFrom" />
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>PhotoquadLog</Name>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>FrameIndex</Name>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:Zip" />
+            </Expression>
+            <Expression xsi:type="scr:ExpressionTransform">
+              <scr:Name>Rename</scr:Name>
+              <scr:Expression>new(
 Item1.Item1 as FrameObject,
 Item1.Item2.MouseZ as MouseZ,
 Item1.Item2.EyeZ as EyeZ,
 Item2.PhotoQuadColor as PhotoQuadColor,
 Item2.SequenceIndex as SequenceIndex,
 Item3 as FrameIndex)</scr:Expression>
+            </Expression>
+            <Expression xsi:type="rx:BehaviorSubject">
+              <Name>FrameZ</Name>
+            </Expression>
+            <Expression xsi:type="MemberSelector">
+              <Selector>EyeZ</Selector>
+            </Expression>
+            <Expression xsi:type="InputMapping">
+              <PropertyMappings>
+                <Property Name="Z" Selector="it" />
+              </PropertyMappings>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="gl:CreateVector3">
+                <gl:X>0</gl:X>
+                <gl:Y>0</gl:Y>
+                <gl:Z>14094.3379</gl:Z>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="ExternalizedMapping">
+              <Property Name="ClearColor" />
+            </Expression>
+            <Expression xsi:type="GroupWorkflow">
+              <Name>SetViewports</Name>
+              <Workflow>
+                <Nodes>
+                  <Expression xsi:type="WorkflowInput">
+                    <Name>Source1</Name>
                   </Expression>
-                  <Expression xsi:type="rx:BehaviorSubject">
-                    <Name>FrameZ</Name>
-                  </Expression>
-                  <Expression xsi:type="MemberSelector">
-                    <Selector>EyeZ</Selector>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="gl:UpdateViewportState">
+                      <gl:X>0</gl:X>
+                      <gl:Y>0</gl:Y>
+                      <gl:Width>1</gl:Width>
+                      <gl:Height>1</gl:Height>
+                    </Combinator>
                   </Expression>
                   <Expression xsi:type="InputMapping">
                     <PropertyMappings>
-                      <Property Name="Z" Selector="it" />
+                      <Property Name="Eye" Selector="it" />
                     </PropertyMappings>
                   </Expression>
-                  <Expression xsi:type="Combinator">
-                    <Combinator xsi:type="gl:CreateVector3">
-                      <gl:X>0</gl:X>
-                      <gl:Y>0</gl:Y>
-                      <gl:Z>0</gl:Z>
-                    </Combinator>
+                  <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.CubemapView.bonsai">
+                    <Eye>
+                      <X>0</X>
+                      <Y>0</Y>
+                      <Z>14094.3379</Z>
+                    </Eye>
+                    <NearClip>0.001</NearClip>
+                    <FarClip>1000000</FarClip>
+                    <Light>
+                      <X>0</X>
+                      <Y>0</Y>
+                      <Z>0</Z>
+                    </Light>
+                  </Expression>
+                  <Expression xsi:type="rx:PublishSubject">
+                    <Name>Draw</Name>
                   </Expression>
                   <Expression xsi:type="ExternalizedMapping">
                     <Property Name="ClearColor" />
                   </Expression>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="gl:RenderCubemap">
+                      <gl:RenderState />
+                      <gl:ClearColor>Gray</gl:ClearColor>
+                      <gl:ClearMask>DepthBufferBit ColorBufferBit</gl:ClearMask>
+                      <gl:FaceSize xsi:nil="true" />
+                      <gl:InternalFormat>Rgb</gl:InternalFormat>
+                      <gl:MinFilter>Linear</gl:MinFilter>
+                      <gl:MagFilter>Linear</gl:MagFilter>
+                    </Combinator>
+                  </Expression>
+                  <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.ViewWindow.bonsai">
+                    <Width>29.296875</Width>
+                    <Height>52.0833321</Height>
+                    <Rotation>
+                      <X>0.0360390469</X>
+                      <Y>-87.6625443</Y>
+                      <Z>0.47383610000000004</Z>
+                    </Rotation>
+                    <Translation>
+                      <X>-27</X>
+                      <Y>-0.11900000274181366</Y>
+                      <Z>0.79100000858306885</Z>
+                    </Translation>
+                  </Expression>
                   <Expression xsi:type="GroupWorkflow">
-                    <Name>SetViewports</Name>
+                    <Name>GammaCorrection</Name>
+                    <Description>Renders the current scene to a texture and applies gamma correction as a post-processing effect.</Description>
                     <Workflow>
                       <Nodes>
                         <Expression xsi:type="WorkflowInput">
@@ -1069,625 +1131,563 @@ Item3 as FrameIndex)</scr:Expression>
                             <gl:Height>1</gl:Height>
                           </Combinator>
                         </Expression>
-                        <Expression xsi:type="InputMapping">
-                          <PropertyMappings>
-                            <Property Name="Eye" Selector="it" />
-                          </PropertyMappings>
-                        </Expression>
-                        <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.CubemapView.bonsai">
-                          <Eye>
-                            <X>0</X>
-                            <Y>0</Y>
-                            <Z>0</Z>
-                          </Eye>
-                          <NearClip>0.001</NearClip>
-                          <FarClip>1000000</FarClip>
-                          <Light>
-                            <X>0</X>
-                            <Y>0</Y>
-                            <Z>0</Z>
-                          </Light>
-                        </Expression>
-                        <Expression xsi:type="rx:PublishSubject">
-                          <Name>Draw</Name>
-                        </Expression>
                         <Expression xsi:type="ExternalizedMapping">
                           <Property Name="ClearColor" />
                         </Expression>
                         <Expression xsi:type="Combinator">
-                          <Combinator xsi:type="gl:RenderCubemap">
+                          <Combinator xsi:type="gl:RenderTexture">
                             <gl:RenderState />
                             <gl:ClearColor>Gray</gl:ClearColor>
                             <gl:ClearMask>DepthBufferBit ColorBufferBit</gl:ClearMask>
-                            <gl:FaceSize xsi:nil="true" />
+                            <gl:Width xsi:nil="true" />
+                            <gl:Height xsi:nil="true" />
                             <gl:InternalFormat>Rgb</gl:InternalFormat>
+                            <gl:WrapS>ClampToEdge</gl:WrapS>
+                            <gl:WrapT>ClampToEdge</gl:WrapT>
                             <gl:MinFilter>Linear</gl:MinFilter>
                             <gl:MagFilter>Linear</gl:MagFilter>
                           </Combinator>
                         </Expression>
-                        <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.ViewWindow.bonsai">
-                          <Width>29.296875</Width>
-                          <Height>52.0833321</Height>
-                          <Rotation>
-                            <X>0.0360390469</X>
-                            <Y>-87.6625443</Y>
-                            <Z>0.47383610000000004</Z>
-                          </Rotation>
-                          <Translation>
-                            <X>-27</X>
-                            <Y>-0.11900000274181366</Y>
-                            <Z>0.79100000858306885</Z>
-                          </Translation>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:BindTexture">
+                            <gl:TextureSlot>Texture0</gl:TextureSlot>
+                            <gl:ShaderName>Gamma</gl:ShaderName>
+                            <gl:TextureTarget>Texture2D</gl:TextureTarget>
+                          </Combinator>
                         </Expression>
-                        <Expression xsi:type="GroupWorkflow">
-                          <Name>GammaCorrection</Name>
-                          <Description>Renders the current scene to a texture and applies gamma correction as a post-processing effect.</Description>
-                          <Workflow>
-                            <Nodes>
-                              <Expression xsi:type="WorkflowInput">
-                                <Name>Source1</Name>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:UpdateViewportState">
-                                  <gl:X>0</gl:X>
-                                  <gl:Y>0</gl:Y>
-                                  <gl:Width>1</gl:Width>
-                                  <gl:Height>1</gl:Height>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="ExternalizedMapping">
-                                <Property Name="ClearColor" />
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:RenderTexture">
-                                  <gl:RenderState />
-                                  <gl:ClearColor>Gray</gl:ClearColor>
-                                  <gl:ClearMask>DepthBufferBit ColorBufferBit</gl:ClearMask>
-                                  <gl:Width xsi:nil="true" />
-                                  <gl:Height xsi:nil="true" />
-                                  <gl:InternalFormat>Rgb</gl:InternalFormat>
-                                  <gl:WrapS>ClampToEdge</gl:WrapS>
-                                  <gl:WrapT>ClampToEdge</gl:WrapT>
-                                  <gl:MinFilter>Linear</gl:MinFilter>
-                                  <gl:MagFilter>Linear</gl:MagFilter>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:BindTexture">
-                                  <gl:TextureSlot>Texture0</gl:TextureSlot>
-                                  <gl:ShaderName>Gamma</gl:ShaderName>
-                                  <gl:TextureTarget>Texture2D</gl:TextureTarget>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="ExternalizedMapping">
-                                <Property Name="Value" DisplayName="GammaLut" />
-                              </Expression>
-                              <Expression xsi:type="PropertySource" TypeArguments="gl:LoadImage,sys:String">
-                                <MemberName>FileName</MemberName>
-                                <Value>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr1_gammalut_gray_average_table.bmp</Value>
-                              </Expression>
-                              <Expression xsi:type="InputMapping">
-                                <PropertyMappings>
-                                  <Property Name="FileName" />
-                                </PropertyMappings>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:LoadImage">
-                                  <gl:Width xsi:nil="true" />
-                                  <gl:Height xsi:nil="true" />
-                                  <gl:InternalFormat>Rgba</gl:InternalFormat>
-                                  <gl:WrapS>ClampToEdge</gl:WrapS>
-                                  <gl:WrapT>ClampToEdge</gl:WrapT>
-                                  <gl:MinFilter>Linear</gl:MinFilter>
-                                  <gl:MagFilter>Linear</gl:MagFilter>
-                                  <gl:FileName>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr1_gammalut_gray_average_table.bmp</gl:FileName>
-                                  <gl:ColorType>Unchanged</gl:ColorType>
-                                  <gl:FlipMode>Vertical</gl:FlipMode>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="rx:WithLatestFrom" />
-                              </Expression>
-                              <Expression xsi:type="MemberSelector">
-                                <Selector>Item2</Selector>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:BindTexture">
-                                  <gl:TextureSlot>Texture1</gl:TextureSlot>
-                                  <gl:ShaderName>Gamma</gl:ShaderName>
-                                  <gl:TextureTarget>Texture2D</gl:TextureTarget>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:DrawMesh">
-                                  <gl:ShaderName>Gamma</gl:ShaderName>
-                                  <gl:MeshName>ViewportQuad</gl:MeshName>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="WorkflowOutput" />
-                            </Nodes>
-                            <Edges>
-                              <Edge From="0" To="1" Label="Source1" />
-                              <Edge From="1" To="3" Label="Source1" />
-                              <Edge From="2" To="3" Label="Source2" />
-                              <Edge From="3" To="4" Label="Source1" />
-                              <Edge From="4" To="9" Label="Source1" />
-                              <Edge From="5" To="6" Label="Source1" />
-                              <Edge From="6" To="7" Label="Source1" />
-                              <Edge From="7" To="8" Label="Source1" />
-                              <Edge From="8" To="9" Label="Source2" />
-                              <Edge From="9" To="10" Label="Source1" />
-                              <Edge From="10" To="11" Label="Source1" />
-                              <Edge From="11" To="12" Label="Source1" />
-                              <Edge From="12" To="13" Label="Source1" />
-                            </Edges>
-                          </Workflow>
+                        <Expression xsi:type="ExternalizedMapping">
+                          <Property Name="Value" DisplayName="GammaLut" />
                         </Expression>
-                        <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.DrawViewport.bonsai">
-                          <X>0</X>
-                          <Y>0</Y>
-                          <Width>0.25</Width>
-                          <Height>1</Height>
+                        <Expression xsi:type="PropertySource" TypeArguments="gl:LoadImage,sys:String">
+                          <MemberName>FileName</MemberName>
+                          <Value>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr1_gammalut_gray_average_table.bmp</Value>
                         </Expression>
-                        <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.ViewWindow.bonsai">
-                          <Width>29.296875</Width>
-                          <Height>52.0833321</Height>
-                          <Rotation>
-                            <X>0.103132404</X>
-                            <Y>-27.1009026</Y>
-                            <Z>1.071431</Z>
-                          </Rotation>
-                          <Translation>
-                            <X>-13.300000190734863</X>
-                            <Y>0.29100000858306885</Y>
-                            <Z>23.5</Z>
-                          </Translation>
-                        </Expression>
-                        <Expression xsi:type="GroupWorkflow">
-                          <Name>GammaCorrection</Name>
-                          <Description>Renders the current scene to a texture and applies gamma correction as a post-processing effect.</Description>
-                          <Workflow>
-                            <Nodes>
-                              <Expression xsi:type="WorkflowInput">
-                                <Name>Source1</Name>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:UpdateViewportState">
-                                  <gl:X>0</gl:X>
-                                  <gl:Y>0</gl:Y>
-                                  <gl:Width>1</gl:Width>
-                                  <gl:Height>1</gl:Height>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="ExternalizedMapping">
-                                <Property Name="ClearColor" />
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:RenderTexture">
-                                  <gl:RenderState />
-                                  <gl:ClearColor>Gray</gl:ClearColor>
-                                  <gl:ClearMask>DepthBufferBit ColorBufferBit</gl:ClearMask>
-                                  <gl:Width xsi:nil="true" />
-                                  <gl:Height xsi:nil="true" />
-                                  <gl:InternalFormat>Rgb</gl:InternalFormat>
-                                  <gl:WrapS>ClampToEdge</gl:WrapS>
-                                  <gl:WrapT>ClampToEdge</gl:WrapT>
-                                  <gl:MinFilter>Linear</gl:MinFilter>
-                                  <gl:MagFilter>Linear</gl:MagFilter>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:BindTexture">
-                                  <gl:TextureSlot>Texture0</gl:TextureSlot>
-                                  <gl:ShaderName>Gamma</gl:ShaderName>
-                                  <gl:TextureTarget>Texture2D</gl:TextureTarget>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="ExternalizedMapping">
-                                <Property Name="Value" DisplayName="GammaLut" />
-                              </Expression>
-                              <Expression xsi:type="PropertySource" TypeArguments="gl:LoadImage,sys:String">
-                                <MemberName>FileName</MemberName>
-                                <Value>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr2_gammalut_gray_average_table.bmp</Value>
-                              </Expression>
-                              <Expression xsi:type="InputMapping">
-                                <PropertyMappings>
-                                  <Property Name="FileName" />
-                                </PropertyMappings>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:LoadImage">
-                                  <gl:Width xsi:nil="true" />
-                                  <gl:Height xsi:nil="true" />
-                                  <gl:InternalFormat>Rgba</gl:InternalFormat>
-                                  <gl:WrapS>ClampToEdge</gl:WrapS>
-                                  <gl:WrapT>ClampToEdge</gl:WrapT>
-                                  <gl:MinFilter>Linear</gl:MinFilter>
-                                  <gl:MagFilter>Linear</gl:MagFilter>
-                                  <gl:FileName>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr2_gammalut_gray_average_table.bmp</gl:FileName>
-                                  <gl:ColorType>Unchanged</gl:ColorType>
-                                  <gl:FlipMode>Vertical</gl:FlipMode>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="rx:WithLatestFrom" />
-                              </Expression>
-                              <Expression xsi:type="MemberSelector">
-                                <Selector>Item2</Selector>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:BindTexture">
-                                  <gl:TextureSlot>Texture1</gl:TextureSlot>
-                                  <gl:ShaderName>Gamma</gl:ShaderName>
-                                  <gl:TextureTarget>Texture2D</gl:TextureTarget>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:DrawMesh">
-                                  <gl:ShaderName>Gamma</gl:ShaderName>
-                                  <gl:MeshName>ViewportQuad</gl:MeshName>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="WorkflowOutput" />
-                            </Nodes>
-                            <Edges>
-                              <Edge From="0" To="1" Label="Source1" />
-                              <Edge From="1" To="3" Label="Source1" />
-                              <Edge From="2" To="3" Label="Source2" />
-                              <Edge From="3" To="4" Label="Source1" />
-                              <Edge From="4" To="9" Label="Source1" />
-                              <Edge From="5" To="6" Label="Source1" />
-                              <Edge From="6" To="7" Label="Source1" />
-                              <Edge From="7" To="8" Label="Source1" />
-                              <Edge From="8" To="9" Label="Source2" />
-                              <Edge From="9" To="10" Label="Source1" />
-                              <Edge From="10" To="11" Label="Source1" />
-                              <Edge From="11" To="12" Label="Source1" />
-                              <Edge From="12" To="13" Label="Source1" />
-                            </Edges>
-                          </Workflow>
-                        </Expression>
-                        <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.DrawViewport.bonsai">
-                          <X>0.25</X>
-                          <Y>0</Y>
-                          <Width>0.25</Width>
-                          <Height>1</Height>
-                        </Expression>
-                        <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.ViewWindow.bonsai">
-                          <Width>29.296875</Width>
-                          <Height>52.0833321</Height>
-                          <Rotation>
-                            <X>0.8307888</X>
-                            <Y>24.29341</Y>
-                            <Z>0.476700872</Z>
-                          </Rotation>
-                          <Translation>
-                            <X>16.200000762939453</X>
-                            <Y>0.51899999380111694</Y>
-                            <Z>21.299999237060547</Z>
-                          </Translation>
-                        </Expression>
-                        <Expression xsi:type="GroupWorkflow">
-                          <Name>GammaCorrection</Name>
-                          <Description>Renders the current scene to a texture and applies gamma correction as a post-processing effect.</Description>
-                          <Workflow>
-                            <Nodes>
-                              <Expression xsi:type="WorkflowInput">
-                                <Name>Source1</Name>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:UpdateViewportState">
-                                  <gl:X>0</gl:X>
-                                  <gl:Y>0</gl:Y>
-                                  <gl:Width>1</gl:Width>
-                                  <gl:Height>1</gl:Height>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="ExternalizedMapping">
-                                <Property Name="ClearColor" />
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:RenderTexture">
-                                  <gl:RenderState />
-                                  <gl:ClearColor>Gray</gl:ClearColor>
-                                  <gl:ClearMask>DepthBufferBit ColorBufferBit</gl:ClearMask>
-                                  <gl:Width xsi:nil="true" />
-                                  <gl:Height xsi:nil="true" />
-                                  <gl:InternalFormat>Rgb</gl:InternalFormat>
-                                  <gl:WrapS>ClampToEdge</gl:WrapS>
-                                  <gl:WrapT>ClampToEdge</gl:WrapT>
-                                  <gl:MinFilter>Linear</gl:MinFilter>
-                                  <gl:MagFilter>Linear</gl:MagFilter>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:BindTexture">
-                                  <gl:TextureSlot>Texture0</gl:TextureSlot>
-                                  <gl:ShaderName>Gamma</gl:ShaderName>
-                                  <gl:TextureTarget>Texture2D</gl:TextureTarget>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="ExternalizedMapping">
-                                <Property Name="Value" DisplayName="GammaLut" />
-                              </Expression>
-                              <Expression xsi:type="PropertySource" TypeArguments="gl:LoadImage,sys:String">
-                                <MemberName>FileName</MemberName>
-                                <Value>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr3_gammalut_gray_average_table.bmp</Value>
-                              </Expression>
-                              <Expression xsi:type="InputMapping">
-                                <PropertyMappings>
-                                  <Property Name="FileName" />
-                                </PropertyMappings>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:LoadImage">
-                                  <gl:Width xsi:nil="true" />
-                                  <gl:Height xsi:nil="true" />
-                                  <gl:InternalFormat>Rgba</gl:InternalFormat>
-                                  <gl:WrapS>ClampToEdge</gl:WrapS>
-                                  <gl:WrapT>ClampToEdge</gl:WrapT>
-                                  <gl:MinFilter>Linear</gl:MinFilter>
-                                  <gl:MagFilter>Linear</gl:MagFilter>
-                                  <gl:FileName>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr3_gammalut_gray_average_table.bmp</gl:FileName>
-                                  <gl:ColorType>Unchanged</gl:ColorType>
-                                  <gl:FlipMode>Vertical</gl:FlipMode>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="rx:WithLatestFrom" />
-                              </Expression>
-                              <Expression xsi:type="MemberSelector">
-                                <Selector>Item2</Selector>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:BindTexture">
-                                  <gl:TextureSlot>Texture1</gl:TextureSlot>
-                                  <gl:ShaderName>Gamma</gl:ShaderName>
-                                  <gl:TextureTarget>Texture2D</gl:TextureTarget>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:DrawMesh">
-                                  <gl:ShaderName>Gamma</gl:ShaderName>
-                                  <gl:MeshName>ViewportQuad</gl:MeshName>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="WorkflowOutput" />
-                            </Nodes>
-                            <Edges>
-                              <Edge From="0" To="1" Label="Source1" />
-                              <Edge From="1" To="3" Label="Source1" />
-                              <Edge From="2" To="3" Label="Source2" />
-                              <Edge From="3" To="4" Label="Source1" />
-                              <Edge From="4" To="9" Label="Source1" />
-                              <Edge From="5" To="6" Label="Source1" />
-                              <Edge From="6" To="7" Label="Source1" />
-                              <Edge From="7" To="8" Label="Source1" />
-                              <Edge From="8" To="9" Label="Source2" />
-                              <Edge From="9" To="10" Label="Source1" />
-                              <Edge From="10" To="11" Label="Source1" />
-                              <Edge From="11" To="12" Label="Source1" />
-                              <Edge From="12" To="13" Label="Source1" />
-                            </Edges>
-                          </Workflow>
-                        </Expression>
-                        <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.DrawViewport.bonsai">
-                          <X>0.5</X>
-                          <Y>0</Y>
-                          <Width>0.25</Width>
-                          <Height>1</Height>
-                        </Expression>
-                        <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.ViewWindow.bonsai">
-                          <Width>29.296875</Width>
-                          <Height>52.0833321</Height>
-                          <Rotation>
-                            <X>0.46982540000000006</X>
-                            <Y>91.10029</Y>
-                            <Z>-0.10943494</Z>
-                          </Rotation>
-                          <Translation>
-                            <X>29.5</X>
-                            <Y>0.41800001263618469</Y>
-                            <Z>-0.65100002288818359</Z>
-                          </Translation>
-                        </Expression>
-                        <Expression xsi:type="GroupWorkflow">
-                          <Name>GammaCorrection</Name>
-                          <Description>Renders the current scene to a texture and applies gamma correction as a post-processing effect.</Description>
-                          <Workflow>
-                            <Nodes>
-                              <Expression xsi:type="WorkflowInput">
-                                <Name>Source1</Name>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:UpdateViewportState">
-                                  <gl:X>0</gl:X>
-                                  <gl:Y>0</gl:Y>
-                                  <gl:Width>1</gl:Width>
-                                  <gl:Height>1</gl:Height>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="ExternalizedMapping">
-                                <Property Name="ClearColor" />
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:RenderTexture">
-                                  <gl:RenderState />
-                                  <gl:ClearColor>Gray</gl:ClearColor>
-                                  <gl:ClearMask>DepthBufferBit ColorBufferBit</gl:ClearMask>
-                                  <gl:Width xsi:nil="true" />
-                                  <gl:Height xsi:nil="true" />
-                                  <gl:InternalFormat>Rgb</gl:InternalFormat>
-                                  <gl:WrapS>ClampToEdge</gl:WrapS>
-                                  <gl:WrapT>ClampToEdge</gl:WrapT>
-                                  <gl:MinFilter>Linear</gl:MinFilter>
-                                  <gl:MagFilter>Linear</gl:MagFilter>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:BindTexture">
-                                  <gl:TextureSlot>Texture0</gl:TextureSlot>
-                                  <gl:ShaderName>Gamma</gl:ShaderName>
-                                  <gl:TextureTarget>Texture2D</gl:TextureTarget>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="ExternalizedMapping">
-                                <Property Name="Value" DisplayName="GammaLut" />
-                              </Expression>
-                              <Expression xsi:type="PropertySource" TypeArguments="gl:LoadImage,sys:String">
-                                <MemberName>FileName</MemberName>
-                                <Value>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr4_gammalut_gray_average_table.bmp</Value>
-                              </Expression>
-                              <Expression xsi:type="InputMapping">
-                                <PropertyMappings>
-                                  <Property Name="FileName" />
-                                </PropertyMappings>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:LoadImage">
-                                  <gl:Width xsi:nil="true" />
-                                  <gl:Height xsi:nil="true" />
-                                  <gl:InternalFormat>Rgba</gl:InternalFormat>
-                                  <gl:WrapS>ClampToEdge</gl:WrapS>
-                                  <gl:WrapT>ClampToEdge</gl:WrapT>
-                                  <gl:MinFilter>Linear</gl:MinFilter>
-                                  <gl:MagFilter>Linear</gl:MagFilter>
-                                  <gl:FileName>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr4_gammalut_gray_average_table.bmp</gl:FileName>
-                                  <gl:ColorType>Unchanged</gl:ColorType>
-                                  <gl:FlipMode>Vertical</gl:FlipMode>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="rx:WithLatestFrom" />
-                              </Expression>
-                              <Expression xsi:type="MemberSelector">
-                                <Selector>Item2</Selector>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:BindTexture">
-                                  <gl:TextureSlot>Texture1</gl:TextureSlot>
-                                  <gl:ShaderName>Gamma</gl:ShaderName>
-                                  <gl:TextureTarget>Texture2D</gl:TextureTarget>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="gl:DrawMesh">
-                                  <gl:ShaderName>Gamma</gl:ShaderName>
-                                  <gl:MeshName>ViewportQuad</gl:MeshName>
-                                </Combinator>
-                              </Expression>
-                              <Expression xsi:type="WorkflowOutput" />
-                            </Nodes>
-                            <Edges>
-                              <Edge From="0" To="1" Label="Source1" />
-                              <Edge From="1" To="3" Label="Source1" />
-                              <Edge From="2" To="3" Label="Source2" />
-                              <Edge From="3" To="4" Label="Source1" />
-                              <Edge From="4" To="9" Label="Source1" />
-                              <Edge From="5" To="6" Label="Source1" />
-                              <Edge From="6" To="7" Label="Source1" />
-                              <Edge From="7" To="8" Label="Source1" />
-                              <Edge From="8" To="9" Label="Source2" />
-                              <Edge From="9" To="10" Label="Source1" />
-                              <Edge From="10" To="11" Label="Source1" />
-                              <Edge From="11" To="12" Label="Source1" />
-                              <Edge From="12" To="13" Label="Source1" />
-                            </Edges>
-                          </Workflow>
-                        </Expression>
-                        <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.DrawViewport.bonsai">
-                          <X>0.75</X>
-                          <Y>0</Y>
-                          <Width>0.25</Width>
-                          <Height>1</Height>
+                        <Expression xsi:type="InputMapping">
+                          <PropertyMappings>
+                            <Property Name="FileName" />
+                          </PropertyMappings>
                         </Expression>
                         <Expression xsi:type="Combinator">
-                          <Combinator xsi:type="rx:Zip" />
+                          <Combinator xsi:type="gl:LoadImage">
+                            <gl:Width xsi:nil="true" />
+                            <gl:Height xsi:nil="true" />
+                            <gl:InternalFormat>Rgba</gl:InternalFormat>
+                            <gl:WrapS>ClampToEdge</gl:WrapS>
+                            <gl:WrapT>ClampToEdge</gl:WrapT>
+                            <gl:MinFilter>Linear</gl:MinFilter>
+                            <gl:MagFilter>Linear</gl:MagFilter>
+                            <gl:FileName>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr1_gammalut_gray_average_table.bmp</gl:FileName>
+                            <gl:ColorType>Unchanged</gl:ColorType>
+                            <gl:FlipMode>Vertical</gl:FlipMode>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="rx:WithLatestFrom" />
+                        </Expression>
+                        <Expression xsi:type="MemberSelector">
+                          <Selector>Item2</Selector>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:BindTexture">
+                            <gl:TextureSlot>Texture1</gl:TextureSlot>
+                            <gl:ShaderName>Gamma</gl:ShaderName>
+                            <gl:TextureTarget>Texture2D</gl:TextureTarget>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:DrawMesh">
+                            <gl:ShaderName>Gamma</gl:ShaderName>
+                            <gl:MeshName>ViewportQuad</gl:MeshName>
+                          </Combinator>
                         </Expression>
                         <Expression xsi:type="WorkflowOutput" />
                       </Nodes>
                       <Edges>
                         <Edge From="0" To="1" Label="Source1" />
-                        <Edge From="1" To="2" Label="Source1" />
-                        <Edge From="2" To="3" Label="Source1" />
+                        <Edge From="1" To="3" Label="Source1" />
+                        <Edge From="2" To="3" Label="Source2" />
                         <Edge From="3" To="4" Label="Source1" />
-                        <Edge From="4" To="6" Label="Source1" />
-                        <Edge From="5" To="6" Label="Source2" />
+                        <Edge From="4" To="9" Label="Source1" />
+                        <Edge From="5" To="6" Label="Source1" />
                         <Edge From="6" To="7" Label="Source1" />
-                        <Edge From="6" To="10" Label="Source1" />
-                        <Edge From="6" To="13" Label="Source1" />
-                        <Edge From="6" To="16" Label="Source1" />
                         <Edge From="7" To="8" Label="Source1" />
-                        <Edge From="8" To="9" Label="Source1" />
-                        <Edge From="9" To="19" Label="Source1" />
+                        <Edge From="8" To="9" Label="Source2" />
+                        <Edge From="9" To="10" Label="Source1" />
                         <Edge From="10" To="11" Label="Source1" />
                         <Edge From="11" To="12" Label="Source1" />
-                        <Edge From="12" To="19" Label="Source2" />
-                        <Edge From="13" To="14" Label="Source1" />
-                        <Edge From="14" To="15" Label="Source1" />
-                        <Edge From="15" To="19" Label="Source3" />
-                        <Edge From="16" To="17" Label="Source1" />
-                        <Edge From="17" To="18" Label="Source1" />
-                        <Edge From="18" To="19" Label="Source4" />
-                        <Edge From="19" To="20" Label="Source1" />
+                        <Edge From="12" To="13" Label="Source1" />
                       </Edges>
                     </Workflow>
                   </Expression>
-                  <Expression xsi:type="MemberSelector">
-                    <Selector>EyeZ</Selector>
+                  <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.DrawViewport.bonsai">
+                    <X>0</X>
+                    <Y>0</Y>
+                    <Width>0.25</Width>
+                    <Height>1</Height>
                   </Expression>
-                  <Expression xsi:type="rx:BehaviorSubject">
-                    <Name>EyeZ</Name>
+                  <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.ViewWindow.bonsai">
+                    <Width>29.296875</Width>
+                    <Height>52.0833321</Height>
+                    <Rotation>
+                      <X>0.103132404</X>
+                      <Y>-27.1009026</Y>
+                      <Z>1.071431</Z>
+                    </Rotation>
+                    <Translation>
+                      <X>-13.300000190734863</X>
+                      <Y>0.29100000858306885</Y>
+                      <Z>23.5</Z>
+                    </Translation>
                   </Expression>
-                  <Expression xsi:type="MemberSelector">
-                    <Selector>MouseZ</Selector>
+                  <Expression xsi:type="GroupWorkflow">
+                    <Name>GammaCorrection</Name>
+                    <Description>Renders the current scene to a texture and applies gamma correction as a post-processing effect.</Description>
+                    <Workflow>
+                      <Nodes>
+                        <Expression xsi:type="WorkflowInput">
+                          <Name>Source1</Name>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:UpdateViewportState">
+                            <gl:X>0</gl:X>
+                            <gl:Y>0</gl:Y>
+                            <gl:Width>1</gl:Width>
+                            <gl:Height>1</gl:Height>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="ExternalizedMapping">
+                          <Property Name="ClearColor" />
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:RenderTexture">
+                            <gl:RenderState />
+                            <gl:ClearColor>Gray</gl:ClearColor>
+                            <gl:ClearMask>DepthBufferBit ColorBufferBit</gl:ClearMask>
+                            <gl:Width xsi:nil="true" />
+                            <gl:Height xsi:nil="true" />
+                            <gl:InternalFormat>Rgb</gl:InternalFormat>
+                            <gl:WrapS>ClampToEdge</gl:WrapS>
+                            <gl:WrapT>ClampToEdge</gl:WrapT>
+                            <gl:MinFilter>Linear</gl:MinFilter>
+                            <gl:MagFilter>Linear</gl:MagFilter>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:BindTexture">
+                            <gl:TextureSlot>Texture0</gl:TextureSlot>
+                            <gl:ShaderName>Gamma</gl:ShaderName>
+                            <gl:TextureTarget>Texture2D</gl:TextureTarget>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="ExternalizedMapping">
+                          <Property Name="Value" DisplayName="GammaLut" />
+                        </Expression>
+                        <Expression xsi:type="PropertySource" TypeArguments="gl:LoadImage,sys:String">
+                          <MemberName>FileName</MemberName>
+                          <Value>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr2_gammalut_gray_average_table.bmp</Value>
+                        </Expression>
+                        <Expression xsi:type="InputMapping">
+                          <PropertyMappings>
+                            <Property Name="FileName" />
+                          </PropertyMappings>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:LoadImage">
+                            <gl:Width xsi:nil="true" />
+                            <gl:Height xsi:nil="true" />
+                            <gl:InternalFormat>Rgba</gl:InternalFormat>
+                            <gl:WrapS>ClampToEdge</gl:WrapS>
+                            <gl:WrapT>ClampToEdge</gl:WrapT>
+                            <gl:MinFilter>Linear</gl:MinFilter>
+                            <gl:MagFilter>Linear</gl:MagFilter>
+                            <gl:FileName>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr2_gammalut_gray_average_table.bmp</gl:FileName>
+                            <gl:ColorType>Unchanged</gl:ColorType>
+                            <gl:FlipMode>Vertical</gl:FlipMode>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="rx:WithLatestFrom" />
+                        </Expression>
+                        <Expression xsi:type="MemberSelector">
+                          <Selector>Item2</Selector>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:BindTexture">
+                            <gl:TextureSlot>Texture1</gl:TextureSlot>
+                            <gl:ShaderName>Gamma</gl:ShaderName>
+                            <gl:TextureTarget>Texture2D</gl:TextureTarget>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:DrawMesh">
+                            <gl:ShaderName>Gamma</gl:ShaderName>
+                            <gl:MeshName>ViewportQuad</gl:MeshName>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="WorkflowOutput" />
+                      </Nodes>
+                      <Edges>
+                        <Edge From="0" To="1" Label="Source1" />
+                        <Edge From="1" To="3" Label="Source1" />
+                        <Edge From="2" To="3" Label="Source2" />
+                        <Edge From="3" To="4" Label="Source1" />
+                        <Edge From="4" To="9" Label="Source1" />
+                        <Edge From="5" To="6" Label="Source1" />
+                        <Edge From="6" To="7" Label="Source1" />
+                        <Edge From="7" To="8" Label="Source1" />
+                        <Edge From="8" To="9" Label="Source2" />
+                        <Edge From="9" To="10" Label="Source1" />
+                        <Edge From="10" To="11" Label="Source1" />
+                        <Edge From="11" To="12" Label="Source1" />
+                        <Edge From="12" To="13" Label="Source1" />
+                      </Edges>
+                    </Workflow>
                   </Expression>
-                  <Expression xsi:type="rx:BehaviorSubject">
-                    <Name>MouseZ</Name>
+                  <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.DrawViewport.bonsai">
+                    <X>0.25</X>
+                    <Y>0</Y>
+                    <Width>0.25</Width>
+                    <Height>1</Height>
                   </Expression>
+                  <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.ViewWindow.bonsai">
+                    <Width>29.296875</Width>
+                    <Height>52.0833321</Height>
+                    <Rotation>
+                      <X>0.8307888</X>
+                      <Y>24.29341</Y>
+                      <Z>0.476700872</Z>
+                    </Rotation>
+                    <Translation>
+                      <X>16.200000762939453</X>
+                      <Y>0.51899999380111694</Y>
+                      <Z>21.299999237060547</Z>
+                    </Translation>
+                  </Expression>
+                  <Expression xsi:type="GroupWorkflow">
+                    <Name>GammaCorrection</Name>
+                    <Description>Renders the current scene to a texture and applies gamma correction as a post-processing effect.</Description>
+                    <Workflow>
+                      <Nodes>
+                        <Expression xsi:type="WorkflowInput">
+                          <Name>Source1</Name>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:UpdateViewportState">
+                            <gl:X>0</gl:X>
+                            <gl:Y>0</gl:Y>
+                            <gl:Width>1</gl:Width>
+                            <gl:Height>1</gl:Height>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="ExternalizedMapping">
+                          <Property Name="ClearColor" />
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:RenderTexture">
+                            <gl:RenderState />
+                            <gl:ClearColor>Gray</gl:ClearColor>
+                            <gl:ClearMask>DepthBufferBit ColorBufferBit</gl:ClearMask>
+                            <gl:Width xsi:nil="true" />
+                            <gl:Height xsi:nil="true" />
+                            <gl:InternalFormat>Rgb</gl:InternalFormat>
+                            <gl:WrapS>ClampToEdge</gl:WrapS>
+                            <gl:WrapT>ClampToEdge</gl:WrapT>
+                            <gl:MinFilter>Linear</gl:MinFilter>
+                            <gl:MagFilter>Linear</gl:MagFilter>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:BindTexture">
+                            <gl:TextureSlot>Texture0</gl:TextureSlot>
+                            <gl:ShaderName>Gamma</gl:ShaderName>
+                            <gl:TextureTarget>Texture2D</gl:TextureTarget>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="ExternalizedMapping">
+                          <Property Name="Value" DisplayName="GammaLut" />
+                        </Expression>
+                        <Expression xsi:type="PropertySource" TypeArguments="gl:LoadImage,sys:String">
+                          <MemberName>FileName</MemberName>
+                          <Value>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr3_gammalut_gray_average_table.bmp</Value>
+                        </Expression>
+                        <Expression xsi:type="InputMapping">
+                          <PropertyMappings>
+                            <Property Name="FileName" />
+                          </PropertyMappings>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:LoadImage">
+                            <gl:Width xsi:nil="true" />
+                            <gl:Height xsi:nil="true" />
+                            <gl:InternalFormat>Rgba</gl:InternalFormat>
+                            <gl:WrapS>ClampToEdge</gl:WrapS>
+                            <gl:WrapT>ClampToEdge</gl:WrapT>
+                            <gl:MinFilter>Linear</gl:MinFilter>
+                            <gl:MagFilter>Linear</gl:MagFilter>
+                            <gl:FileName>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr3_gammalut_gray_average_table.bmp</gl:FileName>
+                            <gl:ColorType>Unchanged</gl:ColorType>
+                            <gl:FlipMode>Vertical</gl:FlipMode>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="rx:WithLatestFrom" />
+                        </Expression>
+                        <Expression xsi:type="MemberSelector">
+                          <Selector>Item2</Selector>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:BindTexture">
+                            <gl:TextureSlot>Texture1</gl:TextureSlot>
+                            <gl:ShaderName>Gamma</gl:ShaderName>
+                            <gl:TextureTarget>Texture2D</gl:TextureTarget>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:DrawMesh">
+                            <gl:ShaderName>Gamma</gl:ShaderName>
+                            <gl:MeshName>ViewportQuad</gl:MeshName>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="WorkflowOutput" />
+                      </Nodes>
+                      <Edges>
+                        <Edge From="0" To="1" Label="Source1" />
+                        <Edge From="1" To="3" Label="Source1" />
+                        <Edge From="2" To="3" Label="Source2" />
+                        <Edge From="3" To="4" Label="Source1" />
+                        <Edge From="4" To="9" Label="Source1" />
+                        <Edge From="5" To="6" Label="Source1" />
+                        <Edge From="6" To="7" Label="Source1" />
+                        <Edge From="7" To="8" Label="Source1" />
+                        <Edge From="8" To="9" Label="Source2" />
+                        <Edge From="9" To="10" Label="Source1" />
+                        <Edge From="10" To="11" Label="Source1" />
+                        <Edge From="11" To="12" Label="Source1" />
+                        <Edge From="12" To="13" Label="Source1" />
+                      </Edges>
+                    </Workflow>
+                  </Expression>
+                  <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.DrawViewport.bonsai">
+                    <X>0.5</X>
+                    <Y>0</Y>
+                    <Width>0.25</Width>
+                    <Height>1</Height>
+                  </Expression>
+                  <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.ViewWindow.bonsai">
+                    <Width>29.296875</Width>
+                    <Height>52.0833321</Height>
+                    <Rotation>
+                      <X>0.46982540000000006</X>
+                      <Y>91.10029</Y>
+                      <Z>-0.10943494</Z>
+                    </Rotation>
+                    <Translation>
+                      <X>29.5</X>
+                      <Y>0.41800001263618469</Y>
+                      <Z>-0.65100002288818359</Z>
+                    </Translation>
+                  </Expression>
+                  <Expression xsi:type="GroupWorkflow">
+                    <Name>GammaCorrection</Name>
+                    <Description>Renders the current scene to a texture and applies gamma correction as a post-processing effect.</Description>
+                    <Workflow>
+                      <Nodes>
+                        <Expression xsi:type="WorkflowInput">
+                          <Name>Source1</Name>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:UpdateViewportState">
+                            <gl:X>0</gl:X>
+                            <gl:Y>0</gl:Y>
+                            <gl:Width>1</gl:Width>
+                            <gl:Height>1</gl:Height>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="ExternalizedMapping">
+                          <Property Name="ClearColor" />
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:RenderTexture">
+                            <gl:RenderState />
+                            <gl:ClearColor>Gray</gl:ClearColor>
+                            <gl:ClearMask>DepthBufferBit ColorBufferBit</gl:ClearMask>
+                            <gl:Width xsi:nil="true" />
+                            <gl:Height xsi:nil="true" />
+                            <gl:InternalFormat>Rgb</gl:InternalFormat>
+                            <gl:WrapS>ClampToEdge</gl:WrapS>
+                            <gl:WrapT>ClampToEdge</gl:WrapT>
+                            <gl:MinFilter>Linear</gl:MinFilter>
+                            <gl:MagFilter>Linear</gl:MagFilter>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:BindTexture">
+                            <gl:TextureSlot>Texture0</gl:TextureSlot>
+                            <gl:ShaderName>Gamma</gl:ShaderName>
+                            <gl:TextureTarget>Texture2D</gl:TextureTarget>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="ExternalizedMapping">
+                          <Property Name="Value" DisplayName="GammaLut" />
+                        </Expression>
+                        <Expression xsi:type="PropertySource" TypeArguments="gl:LoadImage,sys:String">
+                          <MemberName>FileName</MemberName>
+                          <Value>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr4_gammalut_gray_average_table.bmp</Value>
+                        </Expression>
+                        <Expression xsi:type="InputMapping">
+                          <PropertyMappings>
+                            <Property Name="FileName" />
+                          </PropertyMappings>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:LoadImage">
+                            <gl:Width xsi:nil="true" />
+                            <gl:Height xsi:nil="true" />
+                            <gl:InternalFormat>Rgba</gl:InternalFormat>
+                            <gl:WrapS>ClampToEdge</gl:WrapS>
+                            <gl:WrapT>ClampToEdge</gl:WrapT>
+                            <gl:MinFilter>Linear</gl:MinFilter>
+                            <gl:MagFilter>Linear</gl:MagFilter>
+                            <gl:FileName>GammaCalibration\calibration_data\RonanCottage_2p\230106\Scr4_gammalut_gray_average_table.bmp</gl:FileName>
+                            <gl:ColorType>Unchanged</gl:ColorType>
+                            <gl:FlipMode>Vertical</gl:FlipMode>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="rx:WithLatestFrom" />
+                        </Expression>
+                        <Expression xsi:type="MemberSelector">
+                          <Selector>Item2</Selector>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:BindTexture">
+                            <gl:TextureSlot>Texture1</gl:TextureSlot>
+                            <gl:ShaderName>Gamma</gl:ShaderName>
+                            <gl:TextureTarget>Texture2D</gl:TextureTarget>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="Combinator">
+                          <Combinator xsi:type="gl:DrawMesh">
+                            <gl:ShaderName>Gamma</gl:ShaderName>
+                            <gl:MeshName>ViewportQuad</gl:MeshName>
+                          </Combinator>
+                        </Expression>
+                        <Expression xsi:type="WorkflowOutput" />
+                      </Nodes>
+                      <Edges>
+                        <Edge From="0" To="1" Label="Source1" />
+                        <Edge From="1" To="3" Label="Source1" />
+                        <Edge From="2" To="3" Label="Source2" />
+                        <Edge From="3" To="4" Label="Source1" />
+                        <Edge From="4" To="9" Label="Source1" />
+                        <Edge From="5" To="6" Label="Source1" />
+                        <Edge From="6" To="7" Label="Source1" />
+                        <Edge From="7" To="8" Label="Source1" />
+                        <Edge From="8" To="9" Label="Source2" />
+                        <Edge From="9" To="10" Label="Source1" />
+                        <Edge From="10" To="11" Label="Source1" />
+                        <Edge From="11" To="12" Label="Source1" />
+                        <Edge From="12" To="13" Label="Source1" />
+                      </Edges>
+                    </Workflow>
+                  </Expression>
+                  <Expression xsi:type="IncludeWorkflow" Path="BonVision:Environment.DrawViewport.bonsai">
+                    <X>0.75</X>
+                    <Y>0</Y>
+                    <Width>0.25</Width>
+                    <Height>1</Height>
+                  </Expression>
+                  <Expression xsi:type="Combinator">
+                    <Combinator xsi:type="rx:Zip" />
+                  </Expression>
+                  <Expression xsi:type="WorkflowOutput" />
                 </Nodes>
                 <Edges>
                   <Edge From="0" To="1" Label="Source1" />
                   <Edge From="1" To="2" Label="Source1" />
                   <Edge From="2" To="3" Label="Source1" />
                   <Edge From="3" To="4" Label="Source1" />
-                  <Edge From="4" To="5" Label="Source1" />
-                  <Edge From="5" To="6" Label="Source1" />
+                  <Edge From="4" To="6" Label="Source1" />
+                  <Edge From="5" To="6" Label="Source2" />
+                  <Edge From="6" To="7" Label="Source1" />
+                  <Edge From="6" To="10" Label="Source1" />
+                  <Edge From="6" To="13" Label="Source1" />
+                  <Edge From="6" To="16" Label="Source1" />
                   <Edge From="7" To="8" Label="Source1" />
-                  <Edge From="7" To="25" Label="Source1" />
                   <Edge From="8" To="9" Label="Source1" />
-                  <Edge From="9" To="10" Label="Source1" />
-                  <Edge From="10" To="13" Label="Source1" />
+                  <Edge From="9" To="19" Label="Source1" />
+                  <Edge From="10" To="11" Label="Source1" />
                   <Edge From="11" To="12" Label="Source1" />
-                  <Edge From="12" To="13" Label="Source2" />
+                  <Edge From="12" To="19" Label="Source2" />
                   <Edge From="13" To="14" Label="Source1" />
                   <Edge From="14" To="15" Label="Source1" />
-                  <Edge From="15" To="17" Label="Source1" />
-                  <Edge From="16" To="17" Label="Source2" />
+                  <Edge From="15" To="19" Label="Source3" />
+                  <Edge From="16" To="17" Label="Source1" />
                   <Edge From="17" To="18" Label="Source1" />
-                  <Edge From="18" To="19" Label="Source1" />
-                  <Edge From="20" To="23" Label="Source1" />
-                  <Edge From="21" To="22" Label="Source1" />
-                  <Edge From="22" To="23" Label="Source2" />
-                  <Edge From="23" To="24" Label="Source1" />
-                  <Edge From="24" To="25" Label="Source2" />
-                  <Edge From="25" To="28" Label="Source1" />
-                  <Edge From="26" To="28" Label="Source2" />
-                  <Edge From="27" To="28" Label="Source3" />
-                  <Edge From="28" To="29" Label="Source1" />
-                  <Edge From="29" To="30" Label="Source1" />
-                  <Edge From="30" To="31" Label="Source1" />
-                  <Edge From="30" To="36" Label="Source1" />
-                  <Edge From="30" To="38" Label="Source1" />
-                  <Edge From="31" To="32" Label="Source1" />
-                  <Edge From="32" To="33" Label="Source1" />
-                  <Edge From="33" To="35" Label="Source1" />
-                  <Edge From="34" To="35" Label="Source2" />
-                  <Edge From="36" To="37" Label="Source1" />
-                  <Edge From="38" To="39" Label="Source1" />
+                  <Edge From="18" To="19" Label="Source4" />
+                  <Edge From="19" To="20" Label="Source1" />
                 </Edges>
               </Workflow>
             </Expression>
+            <Expression xsi:type="MemberSelector">
+              <Selector>EyeZ</Selector>
+            </Expression>
+            <Expression xsi:type="rx:BehaviorSubject">
+              <Name>EyeZ</Name>
+            </Expression>
+            <Expression xsi:type="MemberSelector">
+              <Selector>MouseZ</Selector>
+            </Expression>
+            <Expression xsi:type="rx:BehaviorSubject">
+              <Name>MouseZ</Name>
+            </Expression>
+          </Nodes>
+          <Edges>
+            <Edge From="0" To="1" Label="Source1" />
+            <Edge From="1" To="2" Label="Source1" />
+            <Edge From="2" To="3" Label="Source1" />
+            <Edge From="3" To="4" Label="Source1" />
+            <Edge From="4" To="5" Label="Source1" />
+            <Edge From="5" To="6" Label="Source1" />
+            <Edge From="7" To="8" Label="Source1" />
+            <Edge From="7" To="25" Label="Source1" />
+            <Edge From="8" To="9" Label="Source1" />
+            <Edge From="9" To="10" Label="Source1" />
+            <Edge From="10" To="13" Label="Source1" />
+            <Edge From="11" To="12" Label="Source1" />
+            <Edge From="12" To="13" Label="Source2" />
+            <Edge From="13" To="14" Label="Source1" />
+            <Edge From="14" To="15" Label="Source1" />
+            <Edge From="15" To="17" Label="Source1" />
+            <Edge From="16" To="17" Label="Source2" />
+            <Edge From="17" To="18" Label="Source1" />
+            <Edge From="18" To="19" Label="Source1" />
+            <Edge From="20" To="23" Label="Source1" />
+            <Edge From="21" To="22" Label="Source1" />
+            <Edge From="22" To="23" Label="Source2" />
+            <Edge From="23" To="24" Label="Source1" />
+            <Edge From="24" To="25" Label="Source2" />
+            <Edge From="25" To="28" Label="Source1" />
+            <Edge From="26" To="28" Label="Source2" />
+            <Edge From="27" To="28" Label="Source3" />
+            <Edge From="28" To="29" Label="Source1" />
+            <Edge From="29" To="30" Label="Source1" />
+            <Edge From="30" To="31" Label="Source1" />
+            <Edge From="30" To="36" Label="Source1" />
+            <Edge From="30" To="38" Label="Source1" />
+            <Edge From="31" To="32" Label="Source1" />
+            <Edge From="32" To="33" Label="Source1" />
+            <Edge From="33" To="35" Label="Source1" />
+            <Edge From="34" To="35" Label="Source2" />
+            <Edge From="36" To="37" Label="Source1" />
+            <Edge From="38" To="39" Label="Source1" />
+          </Edges>
+        </Workflow>
+      </Expression>
+      <Expression xsi:type="GroupWorkflow">
+        <Name>DoEverything</Name>
+        <Workflow>
+          <Nodes>
             <Expression xsi:type="GroupWorkflow">
               <Name>GlobalTimer</Name>
               <Workflow>
@@ -1723,6 +1723,9 @@ Item3 as FrameIndex)</scr:Expression>
                   <Edge From="6" To="7" Label="Source1" />
                 </Edges>
               </Workflow>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>photodiode</Name>
             </Expression>
             <Expression xsi:type="GroupWorkflow">
               <Name>PhotodiodePlane MultiColor</Name>
@@ -1822,7 +1825,7 @@ Item3 * Math.Cos(Item2) * Math.Sin(Item1) as Z0
                   <Expression xsi:type="IncludeWorkflow" Path="BonVision:Primitives.DrawModel.bonsai">
                     <TranslationX>-3.47136021</TranslationX>
                     <TranslationY>-3.213938</TranslationY>
-                    <TranslationZ>-1.61872184</TranslationZ>
+                    <TranslationZ>14092.72</TranslationZ>
                     <RotationZ>0</RotationZ>
                     <RotationY>90</RotationY>
                     <RotationX>0</RotationX>
@@ -1974,7 +1977,7 @@ Item2.UpdateFrameIndex as UpdateFrameIndex
                     </PropertyMappings>
                   </Expression>
                   <Expression xsi:type="io:CsvWriter">
-                    <io:FileName>D:\data\test\S20250320\R104210_SpheresPermTubeReward\\FrameLog.csv</io:FileName>
+                    <io:FileName>D:\data\PZAG22.1f\S20260318\R134656_SpheresPermTubeReward\\FrameLog.csv</io:FileName>
                     <io:Delimiter>,</io:Delimiter>
                     <io:Append>true</io:Append>
                     <io:Overwrite>false</io:Overwrite>
@@ -2082,7 +2085,7 @@ it.Value.Item4 as EyeZ
                     </PropertyMappings>
                   </Expression>
                   <Expression xsi:type="io:CsvWriter">
-                    <io:FileName>D:\data\test\S20250320\R104210_SpheresPermTubeReward\\RotaryEncoder.csv</io:FileName>
+                    <io:FileName>D:\data\PZAG22.1f\S20260318\R134656_SpheresPermTubeReward\\RotaryEncoder.csv</io:FileName>
                     <io:Delimiter>,</io:Delimiter>
                     <io:Append>true</io:Append>
                     <io:Overwrite>false</io:Overwrite>
@@ -2136,7 +2139,7 @@ it.Value.Item4 as EyeZ
                   <Expression xsi:type="Combinator">
                     <Combinator xsi:type="p1:CopyFile">
                       <p1:SourcePath>SphereTube.bonsai</p1:SourcePath>
-                      <p1:DestinationPath>D:\data\test\S20250320\R104210_SpheresPermTubeReward\\SphereTube_simplified_more_depths.bonsai</p1:DestinationPath>
+                      <p1:DestinationPath>D:\data\PZAG22.1f\S20260318\R134656_SpheresPermTubeReward\\SphereTube_simplified_more_depths.bonsai</p1:DestinationPath>
                       <p1:Overwrite>false</p1:Overwrite>
                     </Combinator>
                   </Expression>
@@ -2176,7 +2179,7 @@ it.Value.Item4 as EyeZ
                   <Expression xsi:type="Combinator">
                     <Combinator xsi:type="p1:CopyFile">
                       <p1:SourcePath>Extensions\random_sequence_5values_alternate.csv</p1:SourcePath>
-                      <p1:DestinationPath>D:\data\test\S20250320\R104210_SpheresPermTubeReward\\random_sequence_5values_alternate.csv</p1:DestinationPath>
+                      <p1:DestinationPath>D:\data\PZAG22.1f\S20260318\R134656_SpheresPermTubeReward\\random_sequence_5values_alternate.csv</p1:DestinationPath>
                       <p1:Overwrite>false</p1:Overwrite>
                     </Combinator>
                   </Expression>
@@ -2215,7 +2218,7 @@ it.Value.Item4 as EyeZ
                   <Expression xsi:type="Combinator">
                     <Combinator xsi:type="p1:CopyFile">
                       <p1:SourcePath>Extensions\TubeMapping_NewZ.cs</p1:SourcePath>
-                      <p1:DestinationPath>D:\data\test\S20250320\R104210_SpheresPermTubeReward\\TubeMapping_NewZ.cs</p1:DestinationPath>
+                      <p1:DestinationPath>D:\data\PZAG22.1f\S20260318\R134656_SpheresPermTubeReward\\TubeMapping_NewZ.cs</p1:DestinationPath>
                       <p1:Overwrite>false</p1:Overwrite>
                     </Combinator>
                   </Expression>
@@ -2386,7 +2389,7 @@ Item6 as FloorHeight
                         <Expression xsi:type="IncludeWorkflow" Path="BonVision:Primitives.DrawTexturedModel.bonsai">
                           <TranslationX>0</TranslationX>
                           <TranslationY>-2.5</TranslationY>
-                          <TranslationZ>200</TranslationZ>
+                          <TranslationZ>14000</TranslationZ>
                           <RotationZ>0</RotationZ>
                           <RotationY>0</RotationY>
                           <RotationX>-90</RotationX>
@@ -2456,7 +2459,7 @@ Item6 as FloorHeight
               </Workflow>
             </Expression>
             <Expression xsi:type="IncludeWorkflow" Path="Extensions\ManualReward.bonsai">
-              <RewardDuration>400</RewardDuration>
+              <RewardDuration>300</RewardDuration>
             </Expression>
             <Expression xsi:type="SubscribeSubject">
               <Name>Metadata</Name>
@@ -2762,7 +2765,7 @@ Item6 as FloorHeight
                         </Expression>
                         <Expression xsi:type="Combinator">
                           <Combinator xsi:type="FloatProperty">
-                            <Value>0.8</Value>
+                            <Value>0.7</Value>
                           </Combinator>
                         </Expression>
                         <Expression xsi:type="rx:BehaviorSubject">
@@ -3117,6 +3120,31 @@ Item3 as Count
                                             <Combinator xsi:type="rx:Zip" />
                                           </Expression>
                                           <Expression xsi:type="Subtract" />
+                                          <Expression xsi:type="Combinator">
+                                            <Combinator xsi:type="p3:CreateContinuousUniform">
+                                              <p3:Lower>0</p3:Lower>
+                                              <p3:Upper>1</p3:Upper>
+                                            </Combinator>
+                                          </Expression>
+                                          <Expression xsi:type="Combinator">
+                                            <Combinator xsi:type="p3:Sample" />
+                                          </Expression>
+                                          <Expression xsi:type="Combinator">
+                                            <Combinator xsi:type="rx:Take">
+                                              <rx:Count>1</rx:Count>
+                                            </Combinator>
+                                          </Expression>
+                                          <Expression xsi:type="SubscribeSubject">
+                                            <Name>ZoSpacing</Name>
+                                          </Expression>
+                                          <Expression xsi:type="Combinator">
+                                            <Combinator xsi:type="rx:Zip" />
+                                          </Expression>
+                                          <Expression xsi:type="Multiply" />
+                                          <Expression xsi:type="Combinator">
+                                            <Combinator xsi:type="rx:Zip" />
+                                          </Expression>
+                                          <Expression xsi:type="Add" />
                                           <Expression xsi:type="PropertyMapping">
                                             <PropertyMappings>
                                               <Property Name="RangeMin" />
@@ -3166,8 +3194,8 @@ Item3 as Count
                                           </Expression>
                                           <Expression xsi:type="IncludeWorkflow" Path="BonVision:Primitives.ParameterRange.bonsai">
                                             <Count>24</Count>
-                                            <RangeMin>-119.99999999999994</RangeMin>
-                                            <RangeMax>431.99999999999983</RangeMax>
+                                            <RangeMin>-417.52494403790865</RangeMin>
+                                            <RangeMax>1727.999999999998</RangeMax>
                                           </Expression>
                                           <Expression xsi:type="MulticastSubject">
                                             <Name>TrialStartTrigger</Name>
@@ -3187,26 +3215,34 @@ Item3 as Count
                                           <Edge From="3" To="4" Label="Source1" />
                                           <Edge From="4" To="5" Label="Source2" />
                                           <Edge From="5" To="6" Label="Source1" />
-                                          <Edge From="6" To="7" Label="Source1" />
-                                          <Edge From="7" To="22" Label="Source1" />
-                                          <Edge From="8" To="14" Label="Source1" />
-                                          <Edge From="9" To="12" Label="Source1" />
-                                          <Edge From="10" To="11" Label="Source1" />
-                                          <Edge From="11" To="12" Label="Source2" />
-                                          <Edge From="12" To="13" Label="Source1" />
-                                          <Edge From="13" To="14" Label="Source2" />
+                                          <Edge From="6" To="13" Label="Source1" />
+                                          <Edge From="7" To="8" Label="Source1" />
+                                          <Edge From="8" To="9" Label="Source1" />
+                                          <Edge From="9" To="11" Label="Source1" />
+                                          <Edge From="10" To="11" Label="Source2" />
+                                          <Edge From="11" To="12" Label="Source1" />
+                                          <Edge From="12" To="13" Label="Source2" />
+                                          <Edge From="13" To="14" Label="Source1" />
                                           <Edge From="14" To="15" Label="Source1" />
-                                          <Edge From="15" To="16" Label="Source1" />
-                                          <Edge From="16" To="22" Label="Source2" />
-                                          <Edge From="17" To="19" Label="Source1" />
-                                          <Edge From="18" To="19" Label="Source2" />
-                                          <Edge From="19" To="20" Label="Source1" />
+                                          <Edge From="15" To="30" Label="Source1" />
+                                          <Edge From="16" To="22" Label="Source1" />
+                                          <Edge From="17" To="20" Label="Source1" />
+                                          <Edge From="18" To="19" Label="Source1" />
+                                          <Edge From="19" To="20" Label="Source2" />
                                           <Edge From="20" To="21" Label="Source1" />
-                                          <Edge From="21" To="22" Label="Source3" />
+                                          <Edge From="21" To="22" Label="Source2" />
                                           <Edge From="22" To="23" Label="Source1" />
-                                          <Edge From="22" To="24" Label="Source1" />
-                                          <Edge From="24" To="25" Label="Source1" />
-                                          <Edge From="25" To="26" Label="Source1" />
+                                          <Edge From="23" To="24" Label="Source1" />
+                                          <Edge From="24" To="30" Label="Source2" />
+                                          <Edge From="25" To="27" Label="Source1" />
+                                          <Edge From="26" To="27" Label="Source2" />
+                                          <Edge From="27" To="28" Label="Source1" />
+                                          <Edge From="28" To="29" Label="Source1" />
+                                          <Edge From="29" To="30" Label="Source3" />
+                                          <Edge From="30" To="31" Label="Source1" />
+                                          <Edge From="30" To="32" Label="Source1" />
+                                          <Edge From="32" To="33" Label="Source1" />
+                                          <Edge From="33" To="34" Label="Source1" />
                                         </Edges>
                                       </Workflow>
                                     </Expression>
@@ -3345,8 +3381,8 @@ Item3 as Count
                                           </Expression>
                                           <Expression xsi:type="IncludeWorkflow" Path="BonVision:Primitives.ParameterRange.bonsai">
                                             <Count>2</Count>
-                                            <RangeMin>455.99999999999977</RangeMin>
-                                            <RangeMax>455.99999999999977</RangeMax>
+                                            <RangeMin>1823.9999999999977</RangeMin>
+                                            <RangeMax>1823.9999999999977</RangeMax>
                                           </Expression>
                                           <Expression xsi:type="SubscribeSubject">
                                             <Name>NewlyGeneratedSpheres ZoMin</Name>
@@ -3462,9 +3498,9 @@ Item3 as Count
                                             </PropertyMappings>
                                           </Expression>
                                           <Expression xsi:type="IncludeWorkflow" Path="BonVision:Primitives.ParameterRange.bonsai">
-                                            <Count>26</Count>
-                                            <RangeMin>455.99999999999977</RangeMin>
-                                            <RangeMax>1055.9999999999998</RangeMax>
+                                            <Count>7</Count>
+                                            <RangeMin>1823.9999999999977</RangeMin>
+                                            <RangeMax>2423.9999999999977</RangeMax>
                                           </Expression>
                                           <Expression xsi:type="Combinator">
                                             <Combinator xsi:type="rx:Concat" />
@@ -3757,6 +3793,11 @@ Item3 as Count
                                       </Combinator>
                                     </Expression>
                                     <Expression xsi:type="WorkflowOutput" />
+                                    <Expression xsi:type="Combinator">
+                                      <Combinator xsi:type="num:CreateRandom">
+                                        <num:Seed xsi:nil="true" />
+                                      </Combinator>
+                                    </Expression>
                                     <Expression xsi:type="ExternalizedMapping">
                                       <Property Name="DistanceBehind" />
                                     </Expression>
@@ -4084,7 +4125,7 @@ Item3 as Count
                                                 </Expression>
                                                 <Expression xsi:type="LessThanOrEqual">
                                                   <Operand xsi:type="DoubleProperty">
-                                                    <Value>0.800000011920929</Value>
+                                                    <Value>1</Value>
                                                   </Operand>
                                                 </Expression>
                                                 <Expression xsi:type="WorkflowOutput" />
@@ -4177,9 +4218,9 @@ Item3 as Count
                                     <Edge From="45" To="46" Label="Source1" />
                                     <Edge From="46" To="47" Label="Source2" />
                                     <Edge From="47" To="48" Label="Source1" />
-                                    <Edge From="49" To="50" Label="Source1" />
-                                    <Edge From="52" To="53" Label="Source1" />
-                                    <Edge From="54" To="55" Label="Source1" />
+                                    <Edge From="50" To="51" Label="Source1" />
+                                    <Edge From="53" To="54" Label="Source1" />
+                                    <Edge From="55" To="56" Label="Source1" />
                                   </Edges>
                                 </Workflow>
                               </Expression>
@@ -4821,19 +4862,19 @@ Item5.Item2 as Size
                                 <Selector>Item1</Selector>
                               </Expression>
                               <Expression xsi:type="IncludeWorkflow" Path="BonVision:Primitives.DrawModel.bonsai">
-                                <TranslationX>-157.72171</TranslationX>
-                                <TranslationY>26.9047089</TranslationY>
-                                <TranslationZ>432</TranslationZ>
+                                <TranslationX>-638.3988</TranslationX>
+                                <TranslationY>-45.2438126</TranslationY>
+                                <TranslationZ>14581.3164</TranslationZ>
                                 <RotationZ>0</RotationZ>
                                 <RotationY>0</RotationY>
                                 <RotationX>0</RotationX>
-                                <ScaleX>13.92</ScaleX>
-                                <ScaleY>13.92</ScaleY>
-                                <ScaleZ>13.92</ScaleZ>
+                                <ScaleX>55.68</ScaleX>
+                                <ScaleY>55.68</ScaleY>
+                                <ScaleZ>55.68</ScaleZ>
                                 <Ambient>
-                                  <X>0.5</X>
-                                  <Y>0.5</Y>
-                                  <Z>0.5</Z>
+                                  <X>0</X>
+                                  <Y>0</Y>
+                                  <Z>0</Z>
                                 </Ambient>
                                 <Diffuse>
                                   <X>0</X>
@@ -5063,7 +5104,7 @@ Item1.Size as Size)</scr:Expression>
                                 </PropertyMappings>
                               </Expression>
                               <Expression xsi:type="io:CsvWriter">
-                                <io:FileName>D:\data\test\S20250320\R104210_SpheresPermTubeReward\\NewParams.csv</io:FileName>
+                                <io:FileName>D:\data\PZAG22.1f\S20260318\R134656_SpheresPermTubeReward\\NewParams.csv</io:FileName>
                                 <io:Append>false</io:Append>
                                 <io:Overwrite>false</io:Overwrite>
                                 <io:Suffix>None</io:Suffix>
@@ -5206,7 +5247,7 @@ Item1.Ambience as Ambience)</scr:Expression>
                                 </PropertyMappings>
                               </Expression>
                               <Expression xsi:type="io:CsvWriter">
-                                <io:FileName>D:\data\test\S20250320\R104210_SpheresPermTubeReward\\AllParams.csv</io:FileName>
+                                <io:FileName>D:\data\PZAG22.1f\S20260318\R134656_SpheresPermTubeReward\\AllParams.csv</io:FileName>
                                 <io:Append>false</io:Append>
                                 <io:Overwrite>false</io:Overwrite>
                                 <io:Suffix>None</io:Suffix>
@@ -5353,7 +5394,7 @@ Item1.Value as Reward)</scr:Expression>
                                 </PropertyMappings>
                               </Expression>
                               <Expression xsi:type="io:CsvWriter">
-                                <io:FileName>D:\data\test\S20250320\R104210_SpheresPermTubeReward\\RewardLog.csv</io:FileName>
+                                <io:FileName>D:\data\PZAG22.1f\S20260318\R134656_SpheresPermTubeReward\\RewardLog.csv</io:FileName>
                                 <io:Append>false</io:Append>
                                 <io:Overwrite>false</io:Overwrite>
                                 <io:Suffix>None</io:Suffix>
@@ -5484,7 +5525,7 @@ Item1.Value as Reward)</scr:Expression>
       <Edge From="8" To="9" Label="Source1" />
       <Edge From="11" To="12" Label="Source1" />
       <Edge From="12" To="13" Label="Source1" />
-      <Edge From="14" To="15" Label="Source1" />
+      <Edge From="15" To="16" Label="Source1" />
     </Edges>
   </Workflow>
 </WorkflowBuilder>
