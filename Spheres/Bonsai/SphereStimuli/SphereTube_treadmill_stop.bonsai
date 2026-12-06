@@ -2176,7 +2176,7 @@ it.Value.Item4 as EyeZ
                     <Name>RootName</Name>
                   </Expression>
                   <Expression xsi:type="Format">
-                    <Format>{0}\SphereTube_simplified_more_depths.bonsai</Format>
+                    <Format>{0}\SphereTube_treadmill_stop.bonsai</Format>
                     <Selector>it</Selector>
                   </Expression>
                   <Expression xsi:type="PropertyMapping">
@@ -2186,8 +2186,8 @@ it.Value.Item4 as EyeZ
                   </Expression>
                   <Expression xsi:type="Combinator">
                     <Combinator xsi:type="p1:CopyFile">
-                      <p1:SourcePath>SphereTube.bonsai</p1:SourcePath>
-                      <p1:DestinationPath>D:\data\PZAG22.1d\S20260318\R144657_SpheresTubeMotor\\SphereTube_simplified_more_depths.bonsai</p1:DestinationPath>
+                      <p1:SourcePath>SphereTube_treadmill_stop.bonsai</p1:SourcePath>
+                      <p1:DestinationPath>D:\data\PZAG22.1d\S20260318\R144657_SpheresTubeMotor\\SphereTube_treadmill_stop.bonsai</p1:DestinationPath>
                       <p1:Overwrite>false</p1:Overwrite>
                     </Combinator>
                   </Expression>
