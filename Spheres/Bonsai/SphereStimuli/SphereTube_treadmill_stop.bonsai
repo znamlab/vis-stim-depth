@@ -2255,7 +2255,7 @@ it.Value.Item4 as EyeZ
                     <Name>RootName</Name>
                   </Expression>
                   <Expression xsi:type="Format">
-                    <Format>{0}\TubeMapping_NewZ.cs</Format>
+                    <Format>{0}\TubeMapping_NewZ_corrected.cs</Format>
                     <Selector>it</Selector>
                   </Expression>
                   <Expression xsi:type="PropertyMapping">
@@ -2265,7 +2265,7 @@ it.Value.Item4 as EyeZ
                   </Expression>
                   <Expression xsi:type="Combinator">
                     <Combinator xsi:type="p1:CopyFile">
-                      <p1:SourcePath>Extensions\TubeMapping_NewZ.cs</p1:SourcePath>
+                      <p1:SourcePath>Extensions\TubeMapping_NewZ_corrected.cs</p1:SourcePath>
                       <p1:DestinationPath>D:\data\PZAG22.1d\S20260318\R144657_SpheresTubeMotor\\TubeMapping_NewZ.cs</p1:DestinationPath>
                       <p1:Overwrite>false</p1:Overwrite>
                     </Combinator>
@@ -4997,7 +4997,7 @@ it.Item6 as ExpectedOF)</scr:Expression>
                                 <Combinator xsi:type="rx:WithLatestFrom" />
                               </Expression>
                               <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="p1:TubeMapping_NewZ" />
+                                <Combinator xsi:type="p1:TubeMapping_NewZ_corrected" />
                               </Expression>
                               <Expression xsi:type="scr:ExpressionTransform">
                                 <scr:Expression>new(
@@ -5031,6 +5031,9 @@ Item5.Item2 as Size)</scr:Expression>
                               </Expression>
                               <Expression xsi:type="rx:BehaviorSubject">
                                 <Name>TrialStartTimeSub</Name>
+                              </Expression>
+                              <Expression xsi:type="SubscribeSubject">
+                                <Name>TrialInitialMouseZ</Name>
                               </Expression>
                             </Nodes>
                             <Edges>
@@ -5066,6 +5069,7 @@ Item5.Item2 as Size)</scr:Expression>
                               <Edge From="30" To="31" Label="Source1" />
                               <Edge From="32" To="33" Label="Source1" />
                               <Edge From="34" To="35" Label="Source1" />
+                              <Edge From="36" To="24" Label="Source5" />
                             </Edges>
                           </Workflow>
                         </Expression>
