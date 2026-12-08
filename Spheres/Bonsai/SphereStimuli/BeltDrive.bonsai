@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
-<WorkflowBuilder Version="2.9.0"
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WorkflowBuilder Version="2.9.3"
                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                  xmlns:port="clr-namespace:Bonsai.IO.Ports;assembly=Bonsai.System"
-                 xmlns:io="clr-namespace:Bonsai.IO;assembly=Bonsai.System"
-                 xmlns:rx="clr-namespace:Bonsai.Reactive;assembly=Bonsai.Core"
                  xmlns:scr="clr-namespace:Bonsai.Scripting.Expressions;assembly=Bonsai.Scripting.Expressions"
+                 xmlns:rx="clr-namespace:Bonsai.Reactive;assembly=Bonsai.Core"
+                 xmlns:io="clr-namespace:Bonsai.IO;assembly=Bonsai.System"
                  xmlns:p1="clr-namespace:;assembly=Extensions"
                  xmlns="https://bonsai-rx.org/2018/workflow">
-  <Description>Reusable Bonsai workflow for the mousevr Teensy belt drive. Connects on COM3, queries and saves firmware version info, logs serial output as ground truth, and accepts an observable of maximum speeds (cm/s) on Source1 to generate and upload linear-ramp waveforms. Emits "PTR" on WorkflowOutput once armed.</Description>
+  <Description>Reusable Bonsai workflow for the mousevr Teensy belt drive. Opens the Teensy serial port (PortName), queries and saves the firmware version (VersionFileName), and logs every serial line with a timestamp (SerialLogFileName). Accepts an observable of maximum speeds in full motor steps per second on Source1: each one becomes a linear-ramp waveform of TotalDurationSeconds (GenerateLinearMotorWaveform, normalised to 0-255 of MotorMaxSpeedStepsPerSecond) that is uploaded as soon as the Teensy is idle (state=PSL). WorkflowOutput emits every line received from the Teensy, trimmed (e.g. "state=PSL", "state=PTR", "FW motor-control 1.0.0", "Motor finished running"). Filter it for "state=PTR" to know when a waveform is armed; the Teensy repeats that line every 500 ms while armed. The run itself is started by a rising edge on the Teensy GO pin (41), not by this workflow.</Description>
   <Workflow>
     <Nodes>
       <Expression xsi:type="ExternalizedMapping">
@@ -45,6 +45,7 @@
       <Expression xsi:type="rx:PublishSubject">
         <Name>MotorSerialRx</Name>
       </Expression>
+      <Expression xsi:type="WorkflowOutput" />
       <Expression xsi:type="SubscribeSubject">
         <Name>MotorSerialRx</Name>
       </Expression>
@@ -130,22 +131,18 @@
         <Name>Source1</Name>
       </Expression>
       <Expression xsi:type="ExternalizedMapping">
-        <Property Name="AccelerationCmPerSec2" Category="Waveform" />
-        <Property Name="DecelerationCmPerSec2" Category="Waveform" />
-        <Property Name="SteadyDurationSeconds" Category="Waveform" />
-        <Property Name="WheelDiameterCm" Category="Waveform" />
+        <Property Name="AccelerationStepsPerSec2" Category="Waveform" />
+        <Property Name="DecelerationStepsPerSec2" Category="Waveform" />
+        <Property Name="TotalDurationSeconds" Category="Waveform" />
         <Property Name="MotorMaxSpeedStepsPerSecond" Category="Waveform" />
-        <Property Name="StepsPerWheelRotation" Category="Waveform" />
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="p1:GenerateLinearMotorWaveform">
-          <p1:AccelerationCmPerSec2>20</p1:AccelerationCmPerSec2>
-          <p1:DecelerationCmPerSec2>60</p1:DecelerationCmPerSec2>
-          <p1:SteadyDurationSeconds>1</p1:SteadyDurationSeconds>
+          <p1:AccelerationStepsPerSec2>60</p1:AccelerationStepsPerSec2>
+          <p1:DecelerationStepsPerSec2>180</p1:DecelerationStepsPerSec2>
+          <p1:TotalDurationSeconds>10</p1:TotalDurationSeconds>
           <p1:SecondsPerPoint>0.01</p1:SecondsPerPoint>
           <p1:MotorMaxSpeedStepsPerSecond>800</p1:MotorMaxSpeedStepsPerSecond>
-          <p1:StepsPerWheelRotation>200</p1:StepsPerWheelRotation>
-          <p1:WheelDiameterCm>21</p1:WheelDiameterCm>
           <p1:MaxWaveformPoints>8192</p1:MaxWaveformPoints>
         </Combinator>
       </Expression>
@@ -153,8 +150,11 @@
         <Name>UploadWhenIdle</Name>
         <Workflow>
           <Nodes>
-            <Expression xsi:type="WorkflowInput">
-              <Name>Source1</Name>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>MotorState</Name>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>MotorState</Name>
             </Expression>
             <Expression xsi:type="SubscribeSubject">
               <Name>MotorFirmwareVersion</Name>
@@ -163,9 +163,6 @@
               <Combinator xsi:type="rx:Take">
                 <rx:Count>1</rx:Count>
               </Combinator>
-            </Expression>
-            <Expression xsi:type="SubscribeSubject">
-              <Name>MotorState</Name>
             </Expression>
             <Expression xsi:type="Combinator">
               <Combinator xsi:type="rx:SubscribeWhen" />
@@ -179,6 +176,9 @@
                 <rx:Count>1</rx:Count>
               </Combinator>
             </Expression>
+            <Expression xsi:type="WorkflowInput">
+              <Name>Source1</Name>
+            </Expression>
             <Expression xsi:type="Combinator">
               <Combinator xsi:type="rx:CombineLatest" />
             </Expression>
@@ -190,9 +190,6 @@
                 <port:PortName>BeltDrive</port:PortName>
                 <port:NewLine>\n</port:NewLine>
               </Combinator>
-            </Expression>
-            <Expression xsi:type="SubscribeSubject">
-              <Name>MotorState</Name>
             </Expression>
             <Expression xsi:type="Combinator">
               <Combinator xsi:type="rx:SubscribeWhen" />
@@ -209,17 +206,17 @@
             <Expression xsi:type="WorkflowOutput" />
           </Nodes>
           <Edges>
-            <Edge From="0" To="7" Label="Source2" />
-            <Edge From="1" To="2" Label="Source1" />
-            <Edge From="2" To="4" Label="Source2" />
-            <Edge From="3" To="4" Label="Source1" />
+            <Edge From="0" To="11" Label="Source1" />
+            <Edge From="1" To="4" Label="Source1" />
+            <Edge From="2" To="3" Label="Source1" />
+            <Edge From="3" To="4" Label="Source2" />
             <Edge From="4" To="5" Label="Source1" />
             <Edge From="5" To="6" Label="Source1" />
-            <Edge From="6" To="7" Label="Source1" />
-            <Edge From="7" To="8" Label="Source1" />
+            <Edge From="6" To="8" Label="Source1" />
+            <Edge From="7" To="8" Label="Source2" />
             <Edge From="8" To="9" Label="Source1" />
-            <Edge From="9" To="11" Label="Source2" />
-            <Edge From="10" To="11" Label="Source1" />
+            <Edge From="9" To="10" Label="Source1" />
+            <Edge From="10" To="11" Label="Source2" />
             <Edge From="11" To="12" Label="Source1" />
             <Edge From="12" To="13" Label="Source1" />
             <Edge From="13" To="14" Label="Source1" />
@@ -229,31 +226,30 @@
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="rx:Concat" />
       </Expression>
-      <Expression xsi:type="WorkflowOutput" />
     </Nodes>
     <Edges>
       <Edge From="0" To="1" Label="Source1" />
       <Edge From="2" To="3" Label="Source1" />
       <Edge From="3" To="4" Label="Source1" />
-      <Edge From="5" To="6" Label="Source1" />
-      <Edge From="6" To="8" Label="Source1" />
-      <Edge From="7" To="8" Label="Source2" />
-      <Edge From="9" To="10" Label="Source1" />
+      <Edge From="4" To="5" Label="Source1" />
+      <Edge From="6" To="7" Label="Source1" />
+      <Edge From="7" To="9" Label="Source1" />
+      <Edge From="8" To="9" Label="Source2" />
       <Edge From="10" To="11" Label="Source1" />
       <Edge From="11" To="12" Label="Source1" />
-      <Edge From="13" To="14" Label="Source1" />
+      <Edge From="12" To="13" Label="Source1" />
       <Edge From="14" To="15" Label="Source1" />
       <Edge From="15" To="16" Label="Source1" />
       <Edge From="16" To="17" Label="Source1" />
-      <Edge From="18" To="19" Label="Source1" />
+      <Edge From="17" To="18" Label="Source1" />
       <Edge From="19" To="20" Label="Source1" />
       <Edge From="20" To="21" Label="Source1" />
-      <Edge From="21" To="23" Label="Source1" />
-      <Edge From="22" To="23" Label="Source2" />
-      <Edge From="23" To="24" Label="Source1" />
-      <Edge From="25" To="27" Label="Source1" />
-      <Edge From="26" To="27" Label="Source2" />
-      <Edge From="27" To="28" Label="Source1" />
+      <Edge From="21" To="22" Label="Source1" />
+      <Edge From="22" To="24" Label="Source1" />
+      <Edge From="23" To="24" Label="Source2" />
+      <Edge From="24" To="25" Label="Source1" />
+      <Edge From="26" To="28" Label="Source1" />
+      <Edge From="27" To="28" Label="Source2" />
       <Edge From="28" To="29" Label="Source1" />
       <Edge From="29" To="30" Label="Source1" />
     </Edges>
