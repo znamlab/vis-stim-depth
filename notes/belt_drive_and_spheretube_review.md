@@ -23,7 +23,9 @@ Branch: `belt-drive` (`znamlab/vis-stim-depth`)
 
 ## 2. New Bonsai Workflow: `BeltDrive.bonsai` (`8887686`)
 
-Files added under `Spheres/Bonsai/SphereStimuli/`:
+> **Moved:** `BeltDrive.bonsai` and its two operators now live in the `PltnMotorControl` Bonsai package (`bonsai/PltnMotorControl` in [pltn-motor-control](https://github.com/znamlab/pltn-motor-control)). Install the package in the Bonsai environment and include `PltnMotorControl:BeltDrive.bonsai`; the local copies below were removed from this repository.
+
+Files originally added under `Spheres/Bonsai/SphereStimuli/`:
 - `BeltDrive.bonsai`
 - `Extensions/GenerateLinearMotorWaveform.cs`
 - `Extensions/ParseFirmwareVersion.cs`

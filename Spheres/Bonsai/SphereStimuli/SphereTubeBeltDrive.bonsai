@@ -6129,7 +6129,7 @@ Item1.Value as Reward)</scr:Expression>
             </Expression>
             <Expression xsi:type="Combinator">
               <Combinator xsi:type="wie:KeyDown">
-                <wie:Filter>MButton D Control Alt</wie:Filter>
+                <wie:Filter>LButton RButton Cancel ShiftKey ControlKey Menu Pause A B C P Q R S Control Alt</wie:Filter>
                 <wie:SuppressRepetitions>true</wie:SuppressRepetitions>
               </Combinator>
             </Expression>
@@ -6205,7 +6205,7 @@ Item1.Value as Reward)</scr:Expression>
           <Property Name="VersionFileName" Selector="Item2" />
         </PropertyMappings>
       </Expression>
-      <Expression xsi:type="IncludeWorkflow" Path="BeltDrive.bonsai">
+      <Expression xsi:type="IncludeWorkflow" Path="PltnMotorControl:BeltDrive.bonsai">
         <PortName>COM4</PortName>
         <LogSerial>false</LogSerial>
         <SerialLogFileName>D:\data\Test\S20261208\R093000_SpheresTubeMotor\\MotorSerialLog.csv</SerialLogFileName>
@@ -6341,6 +6341,31 @@ it.Value.Value as Line)</scr:Expression>
             <Edge From="4" To="5" Label="Source1" />
             <Edge From="5" To="6" Label="Source1" />
             <Edge From="6" To="7" Label="Source2" />
+          </Edges>
+        </Workflow>
+      </Expression>
+      <Expression xsi:type="GroupWorkflow">
+        <Name>StopMotorShortcut</Name>
+        <Description>Ctrl+Shift+D stops the belt motor immediately: lowers Digital0 (Teensy GO pin), and a falling edge while the motor runs aborts the waveform and returns the Teensy to PSL. The belt stops without a ramp. No effect if the motor is not running. The trial itself carries on; the next trial uploads and runs its own waveform as usual.</Description>
+        <Workflow>
+          <Nodes>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="wie:KeyDown">
+                <wie:Filter>MButton D Shift Control</wie:Filter>
+                <wie:SuppressRepetitions>true</wie:SuppressRepetitions>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="p2:BehaviorCommand">
+              <p2:Type>ClearOutput</p2:Type>
+              <p2:Mask>Digital0</p2:Mask>
+            </Expression>
+            <Expression xsi:type="MulticastSubject">
+              <Name>Command</Name>
+            </Expression>
+          </Nodes>
+          <Edges>
+            <Edge From="0" To="1" Label="Source1" />
+            <Edge From="1" To="2" Label="Source1" />
           </Edges>
         </Workflow>
       </Expression>
