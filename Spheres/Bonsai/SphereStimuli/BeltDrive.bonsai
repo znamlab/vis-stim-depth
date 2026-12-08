@@ -7,7 +7,7 @@
                  xmlns:io="clr-namespace:Bonsai.IO;assembly=Bonsai.System"
                  xmlns:p1="clr-namespace:;assembly=Extensions"
                  xmlns="https://bonsai-rx.org/2018/workflow">
-  <Description>Reusable Bonsai workflow for the mousevr Teensy belt drive. Opens the Teensy serial port (PortName), queries and saves the firmware version (VersionFileName), and, if LogSerial is true, logs every serial line with a PC timestamp (SerialLogFileName). Set LogSerial to false when the parent workflow logs WorkflowOutput itself (e.g. with Harp time). The repeated "Waiting for 'S'" line is dropped from both output and log. Accepts an observable of maximum speeds in firmware steps per second on Source1: each one becomes a linear-ramp waveform of TotalDurationSeconds (GenerateLinearMotorWaveform, normalised to 0-255 of MotorMaxSpeedStepsPerSecond) that is uploaded as soon as the Teensy is idle (state=PSL). WorkflowOutput emits every line received from the Teensy, trimmed (e.g. "state=PSL", "state=PTR", "FW motor-control 1.0.0", "Motor finished running"). To know when a speed's waveform is armed, subscribe to BeltDriveArmed (one "PTR" per upload) rather than filtering for "state=PTR", which the Teensy repeats every 500 ms while any waveform is armed, including one left over from an earlier session. BeltDriveStaleWaveform emits once if such a leftover is found at connection; the caller must clear it with a short high-then-low pulse on the GO pin. The run itself is started by a rising edge on the Teensy GO pin (41), not by this workflow.</Description>
+  <Description>Reusable Bonsai workflow for the mousevr Teensy belt drive. Opens the Teensy serial port (PortName), queries and saves the firmware version (VersionFileName), and, if LogSerial is true, logs each serial line that differs from the previous one with a PC timestamp (SerialLogFileName). Set LogSerial to false when the parent workflow logs WorkflowOutput itself (e.g. with Harp time). The repeated "Waiting for 'S'" line is dropped from both output and log. Accepts an observable of maximum speeds in firmware steps per second on Source1: each one becomes a linear-ramp waveform of TotalDurationSeconds (GenerateLinearMotorWaveform, normalised to 0-255 of MotorMaxSpeedStepsPerSecond) that is uploaded as soon as the Teensy is idle (state=PSL). WorkflowOutput emits every line received from the Teensy, trimmed (e.g. "state=PSL", "state=PTR", "FW motor-control 1.0.0", "Motor finished running"). To know when a speed's waveform is armed, subscribe to BeltDriveArmed (one "PTR" per upload) rather than filtering for "state=PTR", which the Teensy repeats every 500 ms while any waveform is armed, including one left over from an earlier session. BeltDriveStaleWaveform emits once if such a leftover is found at connection; the caller must clear it with a short high-then-low pulse on the GO pin. The run itself is started by a rising edge on the Teensy GO pin (41), not by this workflow.</Description>
   <Workflow>
     <Nodes>
       <Expression xsi:type="ExternalizedMapping">
@@ -60,7 +60,7 @@
       </Expression>
       <Expression xsi:type="rx:SelectMany">
         <Name>SerialLogger</Name>
-        <Description>Only subscribed when LogSerial is true, so the CSV file is not created otherwise.</Description>
+        <Description>Only subscribed when LogSerial is true, so the CSV file is not created otherwise. A line identical to the one before it (e.g. the repeated state=PSL / state=PTR) is not logged.</Description>
         <Workflow>
           <Nodes>
             <Expression xsi:type="WorkflowInput">
@@ -83,9 +83,13 @@
               <io:IncludeHeader>true</io:IncludeHeader>
             </Expression>
             <Expression xsi:type="WorkflowOutput" />
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:DistinctUntilChanged" />
+            </Expression>
           </Nodes>
           <Edges>
-            <Edge From="1" To="2" Label="Source1" />
+            <Edge From="1" To="6" Label="Source1" />
+            <Edge From="6" To="2" Label="Source1" />
             <Edge From="2" To="4" Label="Source1" />
             <Edge From="3" To="4" Label="Source2" />
             <Edge From="4" To="5" Label="Source1" />

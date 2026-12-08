@@ -6207,6 +6207,7 @@ Item1.Value as Reward)</scr:Expression>
       </Expression>
       <Expression xsi:type="IncludeWorkflow" Path="BeltDrive.bonsai">
         <PortName>COM4</PortName>
+        <LogSerial>false</LogSerial>
         <SerialLogFileName>D:\data\Test\S20261208\R093000_SpheresTubeMotor\\MotorSerialLog.csv</SerialLogFileName>
         <VersionFileName>D:\data\Test\S20261208\R093000_SpheresTubeMotor\\MotorFirmwareVersion.csv</VersionFileName>
         <AccelerationStepsPerSec2>60</AccelerationStepsPerSec2>
@@ -6280,10 +6281,66 @@ Item1.Value as Reward)</scr:Expression>
           <Edges>
             <Edge From="0" To="1" Label="Source1" />
             <Edge From="1" To="2" Label="Source1" />
-            <Edge From="2" To="3" Label="Source1" />
             <Edge From="1" To="4" Label="Source1" />
+            <Edge From="2" To="3" Label="Source1" />
             <Edge From="4" To="5" Label="Source1" />
             <Edge From="5" To="6" Label="Source1" />
+          </Edges>
+        </Workflow>
+      </Expression>
+      <Expression xsi:type="GroupWorkflow">
+        <Name>MotorSerialLogger</Name>
+        <Description>Log Teensy serial lines (MotorSerial), skipping a line identical to the one before it (e.g. the repeated state=PSL / state=PTR), with Harp time and PC time to MotorSerialLog.csv. BeltDrive's own PC-time log is disabled (LogSerial = false) so there is only one motor serial log. Harp time is the latest Harp timestamp when the line reached the PC.</Description>
+        <Workflow>
+          <Nodes>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>MotorSerial</Name>
+            </Expression>
+            <Expression xsi:type="IncludeWorkflow" Path="Bonsai.Harp:WithLatestTimestamp.bonsai">
+              <Name>Timestamp</Name>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:Timestamp" />
+            </Expression>
+            <Expression xsi:type="scr:ExpressionTransform">
+              <scr:Name>Rename</scr:Name>
+              <scr:Expression>new(
+it.Value.Seconds as HarpTime,
+it.Timestamp as PcTime,
+it.Value.Value as Line)</scr:Expression>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>RootName</Name>
+            </Expression>
+            <Expression xsi:type="Format">
+              <Format>{0}\MotorSerialLog.csv</Format>
+              <Selector>it</Selector>
+            </Expression>
+            <Expression xsi:type="PropertyMapping">
+              <PropertyMappings>
+                <Property Name="FileName" />
+              </PropertyMappings>
+            </Expression>
+            <Expression xsi:type="io:CsvWriter">
+              <io:FileName>MotorSerialLog.csv</io:FileName>
+              <io:Append>false</io:Append>
+              <io:Overwrite>false</io:Overwrite>
+              <io:Suffix>None</io:Suffix>
+              <io:IncludeHeader>true</io:IncludeHeader>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:DistinctUntilChanged" />
+            </Expression>
+          </Nodes>
+          <Edges>
+            <Edge From="0" To="8" Label="Source1" />
+            <Edge From="8" To="1" Label="Source1" />
+            <Edge From="1" To="2" Label="Source1" />
+            <Edge From="2" To="3" Label="Source1" />
+            <Edge From="3" To="7" Label="Source1" />
+            <Edge From="4" To="5" Label="Source1" />
+            <Edge From="5" To="6" Label="Source1" />
+            <Edge From="6" To="7" Label="Source2" />
           </Edges>
         </Workflow>
       </Expression>
