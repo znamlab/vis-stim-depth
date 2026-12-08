@@ -6165,7 +6165,7 @@ Item1.Value as Reward)</scr:Expression>
         <Name>BeltDriveSpeedCmPerSec</Name>
       </Expression>
       <Expression xsi:type="ExternalizedMapping">
-        <Property Name="Value" DisplayName="MotorCmPerSecPerStep" Description="Belt speed in cm/s produced by 1 BeltDrive step/s, from BeltDrive_calibration (3.74 cm/s per command value = 1.1922 cm/s per step/s with MotorMaxSpeedStepsPerSecond 800, firmware 1.0.0, MS2 wired for 1/4 microstepping). Re-measure after any firmware or wiring change." Category="Motor" />
+        <Property Name="Value" DisplayName="MotorCmPerSecPerStep" Description="Belt speed in cm/s produced by 1 BeltDrive step/s, from BeltDrive_calibration (3.74 cm/s per command value = 1.1922 cm/s per step/s with 800 steps/s sent as 255, firmware 1.0.0, MS2 wired for 1/4 microstepping). Re-measure after any firmware or wiring change." Category="Motor" />
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="DoubleProperty">
@@ -6213,7 +6213,6 @@ Item1.Value as Reward)</scr:Expression>
         <AccelerationStepsPerSec2>60</AccelerationStepsPerSec2>
         <DecelerationStepsPerSec2>180</DecelerationStepsPerSec2>
         <TotalDurationSeconds>10</TotalDurationSeconds>
-        <MotorMaxSpeedStepsPerSecond>800</MotorMaxSpeedStepsPerSecond>
       </Expression>
       <Expression xsi:type="rx:PublishSubject">
         <Name>MotorSerial</Name>
