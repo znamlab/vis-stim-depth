@@ -17,3 +17,6 @@ mouse_v5_L1.123c39936173-d151-40e8-af05-73d28ae0f772/
 # .NET build output
 obj/
 bin/
+
+# macOS
+.DS_Store
