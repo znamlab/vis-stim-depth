@@ -7,7 +7,7 @@
                  xmlns:io="clr-namespace:Bonsai.IO;assembly=Bonsai.System"
                  xmlns:p1="clr-namespace:;assembly=Extensions"
                  xmlns="https://bonsai-rx.org/2018/workflow">
-  <Description>Reusable Bonsai workflow for the mousevr Teensy belt drive. Opens the Teensy serial port (PortName), queries and saves the firmware version (VersionFileName), and logs every serial line with a timestamp (SerialLogFileName). Accepts an observable of maximum speeds in full motor steps per second on Source1: each one becomes a linear-ramp waveform of TotalDurationSeconds (GenerateLinearMotorWaveform, normalised to 0-255 of MotorMaxSpeedStepsPerSecond) that is uploaded as soon as the Teensy is idle (state=PSL). WorkflowOutput emits every line received from the Teensy, trimmed (e.g. "state=PSL", "state=PTR", "FW motor-control 1.0.0", "Motor finished running"). Filter it for "state=PTR" to know when a waveform is armed; the Teensy repeats that line every 500 ms while armed. The run itself is started by a rising edge on the Teensy GO pin (41), not by this workflow.</Description>
+  <Description>Reusable Bonsai workflow for the mousevr Teensy belt drive. Opens the Teensy serial port (PortName), queries and saves the firmware version (VersionFileName), and, if LogSerial is true, logs every serial line with a PC timestamp (SerialLogFileName). Set LogSerial to false when the parent workflow logs WorkflowOutput itself (e.g. with Harp time). The repeated "Waiting for 'S'" line is dropped from both output and log. Accepts an observable of maximum speeds in firmware steps per second on Source1: each one becomes a linear-ramp waveform of TotalDurationSeconds (GenerateLinearMotorWaveform, normalised to 0-255 of MotorMaxSpeedStepsPerSecond) that is uploaded as soon as the Teensy is idle (state=PSL). WorkflowOutput emits every line received from the Teensy, trimmed (e.g. "state=PSL", "state=PTR", "FW motor-control 1.0.0", "Motor finished running"). To know when a speed's waveform is armed, subscribe to BeltDriveArmed (one "PTR" per upload) rather than filtering for "state=PTR", which the Teensy repeats every 500 ms while any waveform is armed, including one left over from an earlier session. BeltDriveStaleWaveform emits once if such a leftover is found at connection; the caller must clear it with a short high-then-low pulse on the GO pin. The run itself is started by a rising edge on the Teensy GO pin (41), not by this workflow.</Description>
   <Workflow>
     <Nodes>
       <Expression xsi:type="ExternalizedMapping">
@@ -46,21 +46,51 @@
         <Name>MotorSerialRx</Name>
       </Expression>
       <Expression xsi:type="WorkflowOutput" />
-      <Expression xsi:type="SubscribeSubject">
-        <Name>MotorSerialRx</Name>
+      <Expression xsi:type="ExternalizedMapping">
+        <Property Name="Value" DisplayName="LogSerial" Description="If true, log every Teensy serial line with a PC timestamp to SerialLogFileName. Set to false when the parent workflow logs the WorkflowOutput itself (e.g. with Harp time); no file is created then." Category="Logging" />
       </Expression>
       <Expression xsi:type="Combinator">
-        <Combinator xsi:type="rx:Timestamp" />
+        <Combinator xsi:type="BooleanProperty">
+          <Value>true</Value>
+        </Combinator>
       </Expression>
-      <Expression xsi:type="ExternalizedMapping">
-        <Property Name="FileName" DisplayName="SerialLogFileName" Description="CSV file path for logging timestamped Teensy serial output." Category="Logging" />
+      <Expression xsi:type="scr:ExpressionCondition">
+        <scr:Name>IfLogSerial</scr:Name>
+        <scr:Expression>it</scr:Expression>
       </Expression>
-      <Expression xsi:type="io:CsvWriter">
-        <io:FileName>MotorSerialLog.csv</io:FileName>
-        <io:Append>false</io:Append>
-        <io:Overwrite>true</io:Overwrite>
-        <io:Suffix>None</io:Suffix>
-        <io:IncludeHeader>true</io:IncludeHeader>
+      <Expression xsi:type="rx:SelectMany">
+        <Name>SerialLogger</Name>
+        <Description>Only subscribed when LogSerial is true, so the CSV file is not created otherwise.</Description>
+        <Workflow>
+          <Nodes>
+            <Expression xsi:type="WorkflowInput">
+              <Name>Source1</Name>
+            </Expression>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>MotorSerialRx</Name>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:Timestamp" />
+            </Expression>
+            <Expression xsi:type="ExternalizedMapping">
+              <Property Name="FileName" DisplayName="SerialLogFileName" />
+            </Expression>
+            <Expression xsi:type="io:CsvWriter">
+              <io:FileName>MotorSerialLog.csv</io:FileName>
+              <io:Append>false</io:Append>
+              <io:Overwrite>true</io:Overwrite>
+              <io:Suffix>None</io:Suffix>
+              <io:IncludeHeader>true</io:IncludeHeader>
+            </Expression>
+            <Expression xsi:type="WorkflowOutput" />
+          </Nodes>
+          <Edges>
+            <Edge From="1" To="2" Label="Source1" />
+            <Edge From="2" To="4" Label="Source1" />
+            <Edge From="3" To="4" Label="Source2" />
+            <Edge From="4" To="5" Label="Source1" />
+          </Edges>
+        </Workflow>
       </Expression>
       <Expression xsi:type="SubscribeSubject">
         <Name>MotorSerialRx</Name>
@@ -226,15 +256,45 @@
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="rx:Concat" />
       </Expression>
+      <Expression xsi:type="scr:ExpressionCondition">
+        <scr:Name>DropWaitingForS</scr:Name>
+        <scr:Description>Drop the Teensy's repeated "Waiting for 'S'" line so it is neither output nor logged.</scr:Description>
+        <scr:Expression>!it.StartsWith("Waiting for 'S'")</scr:Expression>
+      </Expression>
+      <Expression xsi:type="ExternalizedMapping">
+        <Property Name="SerialLogFileName" Description="CSV file path for logging timestamped Teensy serial output (used only if LogSerial is true)." Category="Logging" />
+      </Expression>
+      <Expression xsi:type="rx:PublishSubject">
+        <Name>BeltDriveArmed</Name>
+        <Description>Emits "PTR" once per uploaded waveform, when the Teensy reports state=PTR after that upload. Subscribe to it before sending the speed. Unlike the raw state=PTR lines, it cannot be triggered by a waveform left armed from an earlier session.</Description>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>MotorState</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="rx:Take">
+          <rx:Count>1</rx:Count>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="scr:ExpressionCondition">
+        <scr:Name>IsStaleWaveform</scr:Name>
+        <scr:Expression>it == "PTR"</scr:Expression>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>BeltDriveStaleWaveform</Name>
+        <Description>Emits once if the first state reported after connecting is PTR, i.e. the Teensy still holds a waveform armed by an earlier session. The firmware cannot cancel it over serial and no new waveform can be uploaded until it is cleared: the workflow that owns the GO pin should pulse it high then low (rising edge starts the stale run, falling edge aborts it, back to PSL).</Description>
+      </Expression>
     </Nodes>
     <Edges>
       <Edge From="0" To="1" Label="Source1" />
       <Edge From="2" To="3" Label="Source1" />
-      <Edge From="3" To="4" Label="Source1" />
+      <Edge From="3" To="31" Label="Source1" />
+      <Edge From="31" To="4" Label="Source1" />
       <Edge From="4" To="5" Label="Source1" />
       <Edge From="6" To="7" Label="Source1" />
-      <Edge From="7" To="9" Label="Source1" />
-      <Edge From="8" To="9" Label="Source2" />
+      <Edge From="7" To="8" Label="Source1" />
+      <Edge From="8" To="9" Label="Source1" />
+      <Edge From="32" To="9" Label="Source2" />
       <Edge From="10" To="11" Label="Source1" />
       <Edge From="11" To="12" Label="Source1" />
       <Edge From="12" To="13" Label="Source1" />
@@ -252,6 +312,10 @@
       <Edge From="27" To="28" Label="Source2" />
       <Edge From="28" To="29" Label="Source1" />
       <Edge From="29" To="30" Label="Source1" />
+      <Edge From="30" To="33" Label="Source1" />
+      <Edge From="34" To="35" Label="Source1" />
+      <Edge From="35" To="36" Label="Source1" />
+      <Edge From="36" To="37" Label="Source1" />
     </Edges>
   </Workflow>
 </WorkflowBuilder>
