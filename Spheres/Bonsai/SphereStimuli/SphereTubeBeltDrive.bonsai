@@ -3154,17 +3154,17 @@ it.Item6 as ExpectedOF)</scr:Expression>
                                           </Expression>
                                           <Expression xsi:type="rx:SelectMany">
                                             <Name>WaitArmed</Name>
-                                            <Description>Waits for the Teensy to report state=PTR after the upload, then lowers Digital0 so the trial start gives a rising edge (a falling edge is ignored while armed).</Description>
+                                            <Description>Waits for BeltDriveArmed, i.e. the state=PTR that follows this trial's upload (not the repeated state=PTR of a waveform already armed), then lowers Digital0 so the trial start gives a rising edge (a falling edge is ignored while armed).</Description>
                                             <Workflow>
                                               <Nodes>
                                                 <Expression xsi:type="WorkflowInput">
                                                   <Name>Source1</Name>
                                                 </Expression>
                                                 <Expression xsi:type="SubscribeSubject">
-                                                  <Name>MotorSerial</Name>
+                                                  <Name>BeltDriveArmed</Name>
                                                 </Expression>
                                                 <Expression xsi:type="scr:ExpressionCondition">
-                                                  <scr:Expression>it == "state=PTR"</scr:Expression>
+                                                  <scr:Expression>it == "PTR"</scr:Expression>
                                                 </Expression>
                                                 <Expression xsi:type="Combinator">
                                                   <Combinator xsi:type="rx:Take">
@@ -6216,6 +6216,76 @@ Item1.Value as Reward)</scr:Expression>
       </Expression>
       <Expression xsi:type="rx:PublishSubject">
         <Name>MotorSerial</Name>
+      </Expression>
+      <Expression xsi:type="GroupWorkflow">
+        <Name>MouseSpeed</Name>
+        <Description>Live mouse speed in cm/s from the encoder's Mouse Distance (change over the last MouseSpeedWindowSeconds). Published to MouseSpeedCmPerSec: open that node's visualiser (line graph) during a run and compare with BeltDriveSpeedCmPerSec. Display only, not logged.</Description>
+        <Workflow>
+          <Nodes>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>Mouse Distance</Name>
+            </Expression>
+            <Expression xsi:type="ExternalizedMapping">
+              <Property Name="WindowSeconds" DisplayName="MouseSpeedWindowSeconds" />
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="p1:MouseSpeed">
+                <p1:WindowSeconds>0.1</p1:WindowSeconds>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="rx:BehaviorSubject">
+              <Name>MouseSpeedCmPerSec</Name>
+            </Expression>
+          </Nodes>
+          <Edges>
+            <Edge From="0" To="2" Label="Source1" />
+            <Edge From="1" To="2" Label="Source2" />
+            <Edge From="2" To="3" Label="Source1" />
+          </Edges>
+        </Workflow>
+      </Expression>
+      <Expression xsi:type="GroupWorkflow">
+        <Name>ClearStaleWaveform</Name>
+        <Description>If BeltDrive finds a waveform still armed on the Teensy from an earlier session (BeltDriveStaleWaveform), pulse Digital0 (Teensy GO pin) high then low: the rising edge starts that stale run and the falling edge 50 ms later aborts it, so the Teensy returns to PSL and accepts this session's first upload. Waits 1 s first so the Harp board is ready.</Description>
+        <Workflow>
+          <Nodes>
+            <Expression xsi:type="SubscribeSubject">
+              <Name>BeltDriveStaleWaveform</Name>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:Delay">
+                <rx:DueTime>PT1S</rx:DueTime>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="p2:BehaviorCommand">
+              <p2:Type>SetOutput</p2:Type>
+              <p2:Mask>Digital0</p2:Mask>
+            </Expression>
+            <Expression xsi:type="MulticastSubject">
+              <Name>Command</Name>
+            </Expression>
+            <Expression xsi:type="Combinator">
+              <Combinator xsi:type="rx:Delay">
+                <rx:DueTime>PT0.05S</rx:DueTime>
+              </Combinator>
+            </Expression>
+            <Expression xsi:type="p2:BehaviorCommand">
+              <p2:Type>ClearOutput</p2:Type>
+              <p2:Mask>Digital0</p2:Mask>
+            </Expression>
+            <Expression xsi:type="MulticastSubject">
+              <Name>Command</Name>
+            </Expression>
+          </Nodes>
+          <Edges>
+            <Edge From="0" To="1" Label="Source1" />
+            <Edge From="1" To="2" Label="Source1" />
+            <Edge From="2" To="3" Label="Source1" />
+            <Edge From="1" To="4" Label="Source1" />
+            <Edge From="4" To="5" Label="Source1" />
+            <Edge From="5" To="6" Label="Source1" />
+          </Edges>
+        </Workflow>
       </Expression>
     </Nodes>
     <Edges>
