@@ -149,7 +149,10 @@
       <Expression xsi:type="IncludeWorkflow" Path="PltnMotorControl:BeltDriveSpeedCalibration.bonsai">
         <TeensyPortName>COM4</TeensyPortName>
         <SerialLogFileName>CalibrationSerialLog.csv</SerialLogFileName>
+        <MinValue>0</MinValue>
+        <ValueStep>2</ValueStep>
         <StepSeconds>1</StepSeconds>
+        <AccelerationStepsPerSec2>60</AccelerationStepsPerSec2>
         <DecelerationStepsPerSec2>180</DecelerationStepsPerSec2>
         <SettleSeconds>0.5</SettleSeconds>
         <SampleRateHz>1000</SampleRateHz>
