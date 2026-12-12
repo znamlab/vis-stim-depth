@@ -2176,7 +2176,7 @@ it.Value.Item4 as EyeZ
                     <Name>RootName</Name>
                   </Expression>
                   <Expression xsi:type="Format">
-                    <Format>{0}\SphereTube_simplified_more_depths.bonsai</Format>
+                    <Format>{0}\SphereTube_treadmill_stop.bonsai</Format>
                     <Selector>it</Selector>
                   </Expression>
                   <Expression xsi:type="PropertyMapping">
@@ -2186,8 +2186,8 @@ it.Value.Item4 as EyeZ
                   </Expression>
                   <Expression xsi:type="Combinator">
                     <Combinator xsi:type="p1:CopyFile">
-                      <p1:SourcePath>SphereTube.bonsai</p1:SourcePath>
-                      <p1:DestinationPath>D:\data\PZAG22.1d\S20260318\R144657_SpheresTubeMotor\\SphereTube_simplified_more_depths.bonsai</p1:DestinationPath>
+                      <p1:SourcePath>SphereTube_treadmill_stop.bonsai</p1:SourcePath>
+                      <p1:DestinationPath>D:\data\PZAG22.1d\S20260318\R144657_SpheresTubeMotor\\SphereTube_treadmill_stop.bonsai</p1:DestinationPath>
                       <p1:Overwrite>false</p1:Overwrite>
                     </Combinator>
                   </Expression>
@@ -2255,7 +2255,7 @@ it.Value.Item4 as EyeZ
                     <Name>RootName</Name>
                   </Expression>
                   <Expression xsi:type="Format">
-                    <Format>{0}\TubeMapping_NewZ.cs</Format>
+                    <Format>{0}\TubeMapping_NewZ_corrected.cs</Format>
                     <Selector>it</Selector>
                   </Expression>
                   <Expression xsi:type="PropertyMapping">
@@ -2265,7 +2265,7 @@ it.Value.Item4 as EyeZ
                   </Expression>
                   <Expression xsi:type="Combinator">
                     <Combinator xsi:type="p1:CopyFile">
-                      <p1:SourcePath>Extensions\TubeMapping_NewZ.cs</p1:SourcePath>
+                      <p1:SourcePath>Extensions\TubeMapping_NewZ_corrected.cs</p1:SourcePath>
                       <p1:DestinationPath>D:\data\PZAG22.1d\S20260318\R144657_SpheresTubeMotor\\TubeMapping_NewZ.cs</p1:DestinationPath>
                       <p1:Overwrite>false</p1:Overwrite>
                     </Combinator>
@@ -3441,27 +3441,9 @@ it.Item6 as ExpectedOF)</scr:Expression>
                                             <Combinator xsi:type="rx:Zip" />
                                           </Expression>
                                           <Expression xsi:type="Subtract" />
-                                          <Expression xsi:type="Combinator">
-                                            <Combinator xsi:type="p3:CreateContinuousUniform">
-                                              <p3:Lower>0</p3:Lower>
-                                              <p3:Upper>1</p3:Upper>
-                                            </Combinator>
-                                          </Expression>
-                                          <Expression xsi:type="Combinator">
-                                            <Combinator xsi:type="p3:Sample" />
-                                          </Expression>
-                                          <Expression xsi:type="Combinator">
-                                            <Combinator xsi:type="rx:Take">
-                                              <rx:Count>1</rx:Count>
-                                            </Combinator>
-                                          </Expression>
                                           <Expression xsi:type="SubscribeSubject">
-                                            <Name>ZoSpacing</Name>
+                                            <Name>ZoOffset</Name>
                                           </Expression>
-                                          <Expression xsi:type="Combinator">
-                                            <Combinator xsi:type="rx:Zip" />
-                                          </Expression>
-                                          <Expression xsi:type="Multiply" />
                                           <Expression xsi:type="Combinator">
                                             <Combinator xsi:type="rx:Zip" />
                                           </Expression>
@@ -3489,6 +3471,13 @@ it.Item6 as ExpectedOF)</scr:Expression>
                                             <Combinator xsi:type="rx:Zip" />
                                           </Expression>
                                           <Expression xsi:type="Multiply" />
+                                          <Expression xsi:type="Combinator">
+                                            <Combinator xsi:type="rx:Zip" />
+                                          </Expression>
+                                          <Expression xsi:type="Add" />
+                                          <Expression xsi:type="SubscribeSubject">
+                                            <Name>ZoOffset</Name>
+                                          </Expression>
                                           <Expression xsi:type="Combinator">
                                             <Combinator xsi:type="rx:Zip" />
                                           </Expression>
@@ -3536,34 +3525,32 @@ it.Item6 as ExpectedOF)</scr:Expression>
                                           <Edge From="3" To="4" Label="Source1" />
                                           <Edge From="4" To="5" Label="Source2" />
                                           <Edge From="5" To="6" Label="Source1" />
-                                          <Edge From="6" To="13" Label="Source1" />
-                                          <Edge From="7" To="8" Label="Source1" />
+                                          <Edge From="6" To="8" Label="Source1" />
+                                          <Edge From="7" To="8" Label="Source2" />
                                           <Edge From="8" To="9" Label="Source1" />
-                                          <Edge From="9" To="11" Label="Source1" />
-                                          <Edge From="10" To="11" Label="Source2" />
-                                          <Edge From="11" To="12" Label="Source1" />
-                                          <Edge From="12" To="13" Label="Source2" />
+                                          <Edge From="9" To="10" Label="Source1" />
+                                          <Edge From="10" To="28" Label="Source1" />
+                                          <Edge From="11" To="17" Label="Source1" />
+                                          <Edge From="12" To="15" Label="Source1" />
                                           <Edge From="13" To="14" Label="Source1" />
-                                          <Edge From="14" To="15" Label="Source1" />
-                                          <Edge From="15" To="30" Label="Source1" />
-                                          <Edge From="16" To="22" Label="Source1" />
-                                          <Edge From="17" To="20" Label="Source1" />
-                                          <Edge From="18" To="19" Label="Source1" />
+                                          <Edge From="14" To="15" Label="Source2" />
+                                          <Edge From="15" To="16" Label="Source1" />
+                                          <Edge From="16" To="17" Label="Source2" />
+                                          <Edge From="17" To="18" Label="Source1" />
+                                          <Edge From="18" To="20" Label="Source1" />
                                           <Edge From="19" To="20" Label="Source2" />
                                           <Edge From="20" To="21" Label="Source1" />
-                                          <Edge From="21" To="22" Label="Source2" />
-                                          <Edge From="22" To="23" Label="Source1" />
-                                          <Edge From="23" To="24" Label="Source1" />
-                                          <Edge From="24" To="30" Label="Source2" />
-                                          <Edge From="25" To="27" Label="Source1" />
-                                          <Edge From="26" To="27" Label="Source2" />
-                                          <Edge From="27" To="28" Label="Source1" />
+                                          <Edge From="21" To="22" Label="Source1" />
+                                          <Edge From="22" To="28" Label="Source2" />
+                                          <Edge From="23" To="25" Label="Source1" />
+                                          <Edge From="24" To="25" Label="Source2" />
+                                          <Edge From="25" To="26" Label="Source1" />
+                                          <Edge From="26" To="27" Label="Source1" />
+                                          <Edge From="27" To="28" Label="Source3" />
                                           <Edge From="28" To="29" Label="Source1" />
-                                          <Edge From="29" To="30" Label="Source3" />
+                                          <Edge From="28" To="30" Label="Source1" />
                                           <Edge From="30" To="31" Label="Source1" />
-                                          <Edge From="30" To="32" Label="Source1" />
-                                          <Edge From="32" To="33" Label="Source1" />
-                                          <Edge From="33" To="34" Label="Source1" />
+                                          <Edge From="31" To="32" Label="Source1" />
                                         </Edges>
                                       </Workflow>
                                     </Expression>
@@ -3687,6 +3674,13 @@ it.Item6 as ExpectedOF)</scr:Expression>
                                             <Combinator xsi:type="rx:Zip" />
                                           </Expression>
                                           <Expression xsi:type="Add" />
+                                          <Expression xsi:type="SubscribeSubject">
+                                            <Name>ZoOffset</Name>
+                                          </Expression>
+                                          <Expression xsi:type="Combinator">
+                                            <Combinator xsi:type="rx:Zip" />
+                                          </Expression>
+                                          <Expression xsi:type="Add" />
                                           <Expression xsi:type="rx:BehaviorSubject">
                                             <Name>NewlyGeneratedSpheres ZoMin</Name>
                                           </Expression>
@@ -3773,6 +3767,13 @@ it.Item6 as ExpectedOF)</scr:Expression>
                                                   <Combinator xsi:type="rx:Zip" />
                                                 </Expression>
                                                 <Expression xsi:type="Add" />
+                                                <Expression xsi:type="SubscribeSubject">
+                                                  <Name>ZoOffset</Name>
+                                                </Expression>
+                                                <Expression xsi:type="Combinator">
+                                                  <Combinator xsi:type="rx:Zip" />
+                                                </Expression>
+                                                <Expression xsi:type="Add" />
                                                 <Expression xsi:type="WorkflowOutput" />
                                               </Nodes>
                                               <Edges>
@@ -3782,7 +3783,10 @@ it.Item6 as ExpectedOF)</scr:Expression>
                                                 <Edge From="3" To="4" Label="Source1" />
                                                 <Edge From="4" To="5" Label="Source2" />
                                                 <Edge From="5" To="6" Label="Source1" />
-                                                <Edge From="6" To="7" Label="Source1" />
+                                                <Edge From="6" To="8" Label="Source1" />
+                                                <Edge From="7" To="8" Label="Source2" />
+                                                <Edge From="8" To="9" Label="Source1" />
+                                                <Edge From="9" To="10" Label="Source1" />
                                               </Edges>
                                             </Workflow>
                                           </Expression>
@@ -3857,35 +3861,38 @@ it.Item6 as ExpectedOF)</scr:Expression>
                                           <Edge From="3" To="4" Label="Source1" />
                                           <Edge From="4" To="5" Label="Source2" />
                                           <Edge From="5" To="6" Label="Source1" />
-                                          <Edge From="6" To="7" Label="Source1" />
-                                          <Edge From="7" To="8" Label="Source1" />
-                                          <Edge From="7" To="9" Label="Source1" />
-                                          <Edge From="8" To="10" Label="Source1" />
-                                          <Edge From="9" To="10" Label="Source2" />
-                                          <Edge From="10" To="27" Label="Source1" />
-                                          <Edge From="11" To="12" Label="Source1" />
-                                          <Edge From="12" To="26" Label="Source1" />
-                                          <Edge From="13" To="14" Label="Source1" />
-                                          <Edge From="14" To="26" Label="Source2" />
-                                          <Edge From="15" To="16" Label="Source1" />
-                                          <Edge From="16" To="26" Label="Source3" />
-                                          <Edge From="17" To="19" Label="Source1" />
-                                          <Edge From="18" To="19" Label="Source2" />
-                                          <Edge From="19" To="20" Label="Source1" />
-                                          <Edge From="20" To="21" Label="Source1" />
-                                          <Edge From="21" To="23" Label="Source1" />
-                                          <Edge From="22" To="23" Label="Source2" />
+                                          <Edge From="6" To="8" Label="Source1" />
+                                          <Edge From="7" To="8" Label="Source2" />
+                                          <Edge From="8" To="9" Label="Source1" />
+                                          <Edge From="9" To="10" Label="Source1" />
+                                          <Edge From="10" To="11" Label="Source1" />
+                                          <Edge From="10" To="12" Label="Source1" />
+                                          <Edge From="11" To="13" Label="Source1" />
+                                          <Edge From="12" To="13" Label="Source2" />
+                                          <Edge From="13" To="30" Label="Source1" />
+                                          <Edge From="14" To="15" Label="Source1" />
+                                          <Edge From="15" To="29" Label="Source1" />
+                                          <Edge From="16" To="17" Label="Source1" />
+                                          <Edge From="17" To="29" Label="Source2" />
+                                          <Edge From="18" To="19" Label="Source1" />
+                                          <Edge From="19" To="29" Label="Source3" />
+                                          <Edge From="20" To="22" Label="Source1" />
+                                          <Edge From="21" To="22" Label="Source2" />
+                                          <Edge From="22" To="23" Label="Source1" />
                                           <Edge From="23" To="24" Label="Source1" />
-                                          <Edge From="24" To="25" Label="Source1" />
-                                          <Edge From="25" To="26" Label="Source4" />
-                                          <Edge From="26" To="27" Label="Source2" />
+                                          <Edge From="24" To="26" Label="Source1" />
+                                          <Edge From="25" To="26" Label="Source2" />
+                                          <Edge From="26" To="27" Label="Source1" />
                                           <Edge From="27" To="28" Label="Source1" />
-                                          <Edge From="28" To="29" Label="Source1" />
-                                          <Edge From="29" To="30" Label="Source1" />
-                                          <Edge From="29" To="31" Label="Source1" />
-                                          <Edge From="29" To="34" Label="Source1" />
+                                          <Edge From="28" To="29" Label="Source4" />
+                                          <Edge From="29" To="30" Label="Source2" />
+                                          <Edge From="30" To="31" Label="Source1" />
                                           <Edge From="31" To="32" Label="Source1" />
-                                          <Edge From="33" To="34" Label="Source2" />
+                                          <Edge From="32" To="33" Label="Source1" />
+                                          <Edge From="32" To="34" Label="Source1" />
+                                          <Edge From="32" To="37" Label="Source1" />
+                                          <Edge From="34" To="35" Label="Source1" />
+                                          <Edge From="36" To="37" Label="Source2" />
                                         </Edges>
                                       </Workflow>
                                     </Expression>
@@ -4619,62 +4626,31 @@ it.Item6 as ExpectedOF)</scr:Expression>
                                     </Expression>
                                     <Expression xsi:type="GroupWorkflow">
                                       <Name>Generate NewSphereTrigger</Name>
+                                      <Description>Emits one NewSphereTrigger per ZoSpacing travelled since the trial start (NewSphereTriggerFromStart), so the frame overshoot and the threshold no longer accumulate and spawned spheres stay on the TubeMapping_NewZ_corrected grid.</Description>
                                       <Workflow>
                                         <Nodes>
                                           <Expression xsi:type="SubscribeSubject">
                                             <Name>MouseZ</Name>
                                           </Expression>
                                           <Expression xsi:type="SubscribeSubject">
-                                            <Name>MouseZ</Name>
-                                          </Expression>
-                                          <Expression xsi:type="SubscribeSubject">
-                                            <Name>MouseZ</Name>
-                                          </Expression>
-                                          <Expression xsi:type="SubscribeSubject">
-                                            <Name>NewSphereTrigger</Name>
-                                          </Expression>
-                                          <Expression xsi:type="Combinator">
-                                            <Combinator xsi:type="rx:Sample" />
-                                          </Expression>
-                                          <Expression xsi:type="Combinator">
-                                            <Combinator xsi:type="rx:WithLatestFrom" />
-                                          </Expression>
-                                          <Expression xsi:type="Subtract" />
-                                          <Expression xsi:type="Combinator">
-                                            <Combinator xsi:type="rx:BufferCount">
-                                              <rx:Count>2</rx:Count>
-                                              <rx:Skip>1</rx:Skip>
-                                            </Combinator>
+                                            <Name>TrialInitialMouseZ</Name>
                                           </Expression>
                                           <Expression xsi:type="rx:BehaviorSubject" TypeArguments="sys:Double">
                                             <rx:Name>ZoSpacing</rx:Name>
                                           </Expression>
                                           <Expression xsi:type="ExternalizedMapping">
-                                            <Property Name="Value" DisplayName="NewSphereTriggerThreshold" />
+                                            <Property Name="Threshold" DisplayName="NewSphereTriggerThreshold" />
                                           </Expression>
                                           <Expression xsi:type="Combinator">
-                                            <Combinator xsi:type="FloatProperty">
-                                              <Value>0.01</Value>
-                                            </Combinator>
-                                          </Expression>
-                                          <Expression xsi:type="Combinator">
-                                            <Combinator xsi:type="rx:CombineLatest" />
-                                          </Expression>
-                                          <Expression xsi:type="scr:ExpressionCondition">
-                                            <scr:Expression>(Item1[1]&gt;=(Item2-Item3))&amp;&amp;(Item1[1]&gt;(Math.Floor(Item1[1]/Item2)*Item2+Item3))&amp;&amp;(Item1[0]&lt;(Math.Floor(Item1[1]/Item2)*Item2+Item3))</scr:Expression>
-                                          </Expression>
-                                          <Expression xsi:type="Combinator">
-                                            <Combinator xsi:type="BooleanProperty">
-                                              <Value>false</Value>
+                                            <Combinator xsi:type="p1:NewSphereTriggerFromStart">
+                                              <p1:Threshold>0.01</p1:Threshold>
                                             </Combinator>
                                           </Expression>
                                           <Expression xsi:type="MulticastSubject">
                                             <Name>NewSphereTrigger</Name>
                                           </Expression>
-                                          <Expression xsi:type="Disable">
-                                            <Builder xsi:type="rx:PublishSubject">
-                                              <Name>NewSphereTrigger</Name>
-                                            </Builder>
+                                          <Expression xsi:type="SubscribeSubject">
+                                            <Name>MouseZ</Name>
                                           </Expression>
                                           <Expression xsi:type="Combinator">
                                             <Combinator xsi:type="rx:Sample" />
@@ -4682,23 +4658,14 @@ it.Item6 as ExpectedOF)</scr:Expression>
                                           <Expression xsi:type="WorkflowOutput" />
                                         </Nodes>
                                         <Edges>
-                                          <Edge From="0" To="16" Label="Source1" />
-                                          <Edge From="1" To="5" Label="Source1" />
-                                          <Edge From="2" To="4" Label="Source1" />
-                                          <Edge From="3" To="4" Label="Source2" />
-                                          <Edge From="4" To="5" Label="Source2" />
-                                          <Edge From="5" To="6" Label="Source1" />
+                                          <Edge From="0" To="4" Label="Source1" />
+                                          <Edge From="1" To="4" Label="Source2" />
+                                          <Edge From="2" To="4" Label="Source3" />
+                                          <Edge From="3" To="4" Label="Source4" />
+                                          <Edge From="4" To="5" Label="Source1" />
+                                          <Edge From="5" To="7" Label="Source2" />
                                           <Edge From="6" To="7" Label="Source1" />
-                                          <Edge From="7" To="11" Label="Source1" />
-                                          <Edge From="8" To="11" Label="Source2" />
-                                          <Edge From="9" To="10" Label="Source1" />
-                                          <Edge From="10" To="11" Label="Source3" />
-                                          <Edge From="11" To="12" Label="Source1" />
-                                          <Edge From="12" To="13" Label="Source1" />
-                                          <Edge From="13" To="14" Label="Source1" />
-                                          <Edge From="14" To="15" Label="Source1" />
-                                          <Edge From="15" To="16" Label="Source2" />
-                                          <Edge From="16" To="17" Label="Source1" />
+                                          <Edge From="7" To="8" Label="Source1" />
                                         </Edges>
                                       </Workflow>
                                     </Expression>
@@ -4802,6 +4769,46 @@ it.Item6 as ExpectedOF)</scr:Expression>
                                           <Edge From="11" To="12" Label="Source1" />
                                           <Edge From="12" To="13" Label="Source1" />
                                           <Edge From="13" To="14" Label="Source1" />
+                                        </Edges>
+                                      </Workflow>
+                                    </Expression>
+                                    <Expression xsi:type="GroupWorkflow">
+                                      <Name>ZoPhaseOffset</Name>
+                                      <Description>Sample one random phase offset in [0, ZoSpacing) per trial so both initial and newly spawned spheres shift uniformly.</Description>
+                                      <Workflow>
+                                        <Nodes>
+                                          <Expression xsi:type="Combinator">
+                                            <Combinator xsi:type="p3:CreateContinuousUniform">
+                                              <p3:Lower>0</p3:Lower>
+                                              <p3:Upper>1</p3:Upper>
+                                            </Combinator>
+                                          </Expression>
+                                          <Expression xsi:type="Combinator">
+                                            <Combinator xsi:type="p3:Sample" />
+                                          </Expression>
+                                          <Expression xsi:type="Combinator">
+                                            <Combinator xsi:type="rx:Take">
+                                              <rx:Count>1</rx:Count>
+                                            </Combinator>
+                                          </Expression>
+                                          <Expression xsi:type="SubscribeSubject">
+                                            <Name>ZoSpacing</Name>
+                                          </Expression>
+                                          <Expression xsi:type="Combinator">
+                                            <Combinator xsi:type="rx:Zip" />
+                                          </Expression>
+                                          <Expression xsi:type="Multiply" />
+                                          <Expression xsi:type="rx:BehaviorSubject">
+                                            <Name>ZoOffset</Name>
+                                          </Expression>
+                                        </Nodes>
+                                        <Edges>
+                                          <Edge From="0" To="1" Label="Source1" />
+                                          <Edge From="1" To="2" Label="Source1" />
+                                          <Edge From="2" To="4" Label="Source1" />
+                                          <Edge From="3" To="4" Label="Source2" />
+                                          <Edge From="4" To="5" Label="Source1" />
+                                          <Edge From="5" To="6" Label="Source1" />
                                         </Edges>
                                       </Workflow>
                                     </Expression>
@@ -4950,7 +4957,7 @@ it.Item6 as ExpectedOF)</scr:Expression>
                                 <Combinator xsi:type="rx:WithLatestFrom" />
                               </Expression>
                               <Expression xsi:type="Combinator">
-                                <Combinator xsi:type="p1:TubeMapping_NewZ" />
+                                <Combinator xsi:type="p1:TubeMapping_NewZ_corrected" />
                               </Expression>
                               <Expression xsi:type="scr:ExpressionTransform">
                                 <scr:Expression>new(
@@ -4984,6 +4991,9 @@ Item5.Item2 as Size)</scr:Expression>
                               </Expression>
                               <Expression xsi:type="rx:BehaviorSubject">
                                 <Name>TrialStartTimeSub</Name>
+                              </Expression>
+                              <Expression xsi:type="SubscribeSubject">
+                                <Name>TrialInitialMouseZ</Name>
                               </Expression>
                             </Nodes>
                             <Edges>
@@ -5019,6 +5029,7 @@ Item5.Item2 as Size)</scr:Expression>
                               <Edge From="30" To="31" Label="Source1" />
                               <Edge From="32" To="33" Label="Source1" />
                               <Edge From="34" To="35" Label="Source1" />
+                              <Edge From="36" To="24" Label="Source5" />
                             </Edges>
                           </Workflow>
                         </Expression>
